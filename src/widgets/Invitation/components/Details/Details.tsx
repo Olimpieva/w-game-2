@@ -8,7 +8,6 @@ import css from "./Details.module.scss";
 
 type Props = {
   wedding: Wedding;
-  onMap: () => void;
 };
 
 const dateFormat = new Intl.DateTimeFormat("ru", {
@@ -18,7 +17,7 @@ const dateFormat = new Intl.DateTimeFormat("ru", {
   timeZone: "UTC",
 });
 
-export const Details = ({ wedding, onMap }: Props) => (
+export const Details = ({ wedding }: Props) => (
   <div className={cn("stack gap-8 text-center", css.details)}>
     <div>
       <h2>{wedding.couple}</h2>
@@ -35,14 +34,17 @@ export const Details = ({ wedding, onMap }: Props) => (
 
     <div>
       <h3>{wedding.venue.name}</h3>
-      <button
-        className={cn("row gap-4", css.map)}
-        type="button"
-        data-question="map"
-        onClick={onMap}
-      >
-        <Icon name="pin" /> На карте
-      </button>
+      <p>{wedding.venue.address}</p>
+      {wedding.venue.mapUrl && (
+        <a
+          className={cn("row gap-4", css.map)}
+          href={wedding.venue.mapUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <Icon name="pin" /> Открыть в Яндекс Картах
+        </a>
+      )}
     </div>
     <ul className={cn("stack gap-4", css.schedule)} aria-label="Расписание">
       {Object.entries(wedding.schedule).map(([id, { time, label, image }]) => (

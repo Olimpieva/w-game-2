@@ -81,7 +81,7 @@ export const wedding = {
   venue: {
     name: "Ресторан «Сахалин»",
     address: "г. Москва, ул. Смоленская, 8",
-    mapUrl: "",
+    mapUrl: "https://yandex.ru/maps/org/sakhalin/175810691116/",
   },
   transferTime,
   schedule: {

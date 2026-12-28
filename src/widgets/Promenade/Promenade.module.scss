@@ -91,7 +91,8 @@
   grid-template-columns: 1fr 1fr;
   gap: 12px 20px;
 
-  button {
+  button,
+  a {
     touch-action: none;
   }
 }

@@ -1,7 +1,6 @@
 import cn from "classnames";
 import { useId, useLayoutEffect, useRef, type ReactNode } from "react";
 
-import routeMap from "assets/game/backgrounds/route-map.png";
 import type { QuestionId, Wedding } from "config/wedding";
 import { Button, Modal } from "shared/ui";
 
@@ -86,25 +85,10 @@ export const Invitation = ({ wedding, invitation, outfit, onOutfitChange }: Prop
   switch (screen.page) {
     case "details":
       title = "Детали свадьбы";
-      body = <Details wedding={wedding} onMap={invitation.openMap} />;
+      body = <Details wedding={wedding} />;
       if (!invitation.submitted) {
         actions = <Button onClick={() => show("attendance")}>Подтвердить присутствие</Button>;
       }
-      break;
-
-    case "map":
-      title = wedding.venue.name;
-      description = wedding.venue.address;
-      body = <img className={css.map} src={routeMap} alt="Схема проезда к усадьбе" />;
-      actions = wedding.venue.mapUrl ? (
-        <Button onClick={() => window.open(wedding.venue.mapUrl, "_blank", "noopener,noreferrer")}>
-          Открыть в картах
-        </Button>
-      ) : (
-        <Button onClick={close}>
-          {screen.from === "scene" ? "Вернуться к прогулке" : "К деталям"}
-        </Button>
-      );
       break;
 
     case "picker": {

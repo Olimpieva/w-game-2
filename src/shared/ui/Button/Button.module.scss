@@ -12,6 +12,8 @@
   font-size: typography.$fontSizeHeading;
   font-weight: 700;
   line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
   transition:
     filter 120ms,
     scale 120ms;
@@ -21,12 +23,12 @@
     inset 0 0 0 2px colors.$gold;
 
   @media (hover: hover) {
-    &:enabled:hover {
+    &:is(:enabled, :any-link):hover {
       filter: brightness(1.09);
     }
   }
 
-  &:enabled:active {
+  &:is(:enabled, :any-link):active {
     scale: 0.98;
     filter: brightness(0.94);
   }

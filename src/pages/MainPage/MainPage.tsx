@@ -20,13 +20,11 @@ export const MainPage = () => {
       case "silk":
         setEditor(id);
         break;
-      case "gate":
-        invitation.openMap();
-        break;
       case "letter":
         invitation.show("attendance");
         break;
       case "date":
+      case "gate":
       case "ceremony":
         break;
       default:

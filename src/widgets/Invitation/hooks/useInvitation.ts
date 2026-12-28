@@ -39,7 +39,6 @@ export const useInvitation = () => {
   };
 
   const show = (page: Page) => openScreen({ page });
-  const openMap = () => openScreen({ page: "map", from: open ? "details" : "scene" });
 
   const edit = (question: QuestionId, from: "attendance" | "scene") => {
     setSelection(answers[question]);
@@ -47,7 +46,7 @@ export const useInvitation = () => {
   };
 
   const close = () => {
-    if ((screen.page === "map" || screen.page === "picker") && screen.from !== "scene") {
+    if (screen.page === "picker" && screen.from === "attendance") {
       show(screen.from);
       return;
     }
@@ -101,7 +100,6 @@ export const useInvitation = () => {
     submit,
     screen,
     show,
-    openMap,
     edit,
     close,
     answers,

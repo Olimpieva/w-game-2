@@ -1,4 +1,5 @@
 import cn from "classnames";
+import type { PointerEvent } from "react";
 
 import type { Wedding } from "config/wedding";
 import type { GuestLook } from "entities/guest";
@@ -35,7 +36,11 @@ export const Promenade = ({
     useGameLoop({ paused, look, submitted });
   const { id, action } = stops[waypoint.index];
   const { title, subtitle } = getHeading(id, wedding, look ? name : "");
-  const available = waypoint.active !== null && !!action && !(submitted && id === "letter");
+  const available =
+    waypoint.active !== null &&
+    !!action &&
+    !(submitted && id === "letter") &&
+    (id !== "gate" || !!wedding.venue.mapUrl);
   const disabled = loading || failed || !look;
   const editing = (id === "mirror" && !!look) || (id === "silk" && !!look?.color);
   let caption: string = action;
@@ -44,6 +49,15 @@ export const Promenade = ({
   const activate = () => {
     if (id === "date") saveDate(wedding);
     else onAction(id);
+  };
+
+  const handleSecondTouch = (event: PointerEvent<HTMLElement>) => {
+    // При удержании стрелки браузер не посылает click для второго пальца.
+    if (event.pointerType === "touch" && !event.isPrimary && available) {
+      event.preventDefault();
+      event.currentTarget.focus({ preventScroll: true });
+      event.currentTarget.click();
+    }
   };
 
   return (
@@ -73,23 +87,28 @@ export const Promenade = ({
         </div>
       )}
       <div className={css.controls} ref={controlsRef}>
-        <Button
-          className={cn(css.action, !available && css.inactive)}
-          aria-hidden={!available}
-          variant={editing ? "paper" : "primary"}
-          disabled={!available}
-          onPointerDown={event => {
-            // При удержании стрелки браузер не посылает click для второго пальца.
-            if (event.pointerType === "touch" && !event.isPrimary && available) {
-              event.preventDefault();
-              event.currentTarget.focus({ preventScroll: true });
-              activate();
-            }
-          }}
-          onClick={activate}
-        >
-          {available && caption}
-        </Button>
+        {available && id === "gate" ? (
+          <Button
+            className={css.action}
+            href={wedding.venue.mapUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onPointerDown={handleSecondTouch}
+          >
+            {caption}
+          </Button>
+        ) : (
+          <Button
+            className={cn(css.action, !available && css.inactive)}
+            aria-hidden={!available}
+            variant={editing ? "paper" : "primary"}
+            disabled={!available}
+            onPointerDown={handleSecondTouch}
+            onClick={activate}
+          >
+            {available && caption}
+          </Button>
+        )}
         <Button compact variant="paper" disabled={disabled || waypoint.atStart} {...bind(-1)}>
           <Icon name="arrowLeft" size={24} /> Назад
         </Button>

@@ -13,6 +13,4 @@ export type ReplyStep = "visit" | "answers" | "comment";
 export type Page = "details" | "attendance";
 
 export type Screen =
-  | { page: Page }
-  | { page: "map"; from: "details" | "scene" }
-  | { page: "picker"; question: QuestionId; from: "attendance" | "scene" };
+  { page: Page } | { page: "picker"; question: QuestionId; from: "attendance" | "scene" };

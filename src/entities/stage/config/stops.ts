@@ -23,7 +23,7 @@ export const stops = [
     center: 0.605,
     height: 0.51,
     maxWidth: 0.736,
-    action: "Посмотреть карту",
+    action: "Открыть в Яндекс Картах",
   },
   {
     id: "silk",
