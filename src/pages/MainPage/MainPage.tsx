@@ -3,12 +3,13 @@ import { useState } from "react";
 import { wedding } from "config/wedding";
 import { getOutfitLabel, type GuestLook } from "entities/guest";
 import type { StopId } from "entities/stage";
-import { GuestEditor, Invitation, Promenade, useInvitation } from "widgets";
+import { Cover, GuestEditor, Invitation, Promenade, useInvitation } from "widgets";
 
 type Editor = "mirror" | "silk";
 
 export const MainPage = () => {
   const invitation = useInvitation();
+  const [started, setStarted] = useState(false);
   const [look, setLook] = useState<GuestLook | null>(null);
   const [editor, setEditor] = useState<Editor | null>(null);
 
@@ -44,19 +45,29 @@ export const MainPage = () => {
 
   return (
     <main>
-      <Promenade
-        wedding={wedding}
-        look={look}
-        name={invitation.name}
-        paused={invitation.open || !!editor}
-        submitted={invitation.submitted}
-        onAction={handleAction}
-        onDetails={openDetails}
-      />
+      {started ? (
+        <Promenade
+          wedding={wedding}
+          look={look}
+          name={invitation.name}
+          paused={invitation.open || !!editor}
+          submitted={invitation.submitted}
+          onAction={handleAction}
+          onDetails={openDetails}
+        />
+      ) : (
+        <Cover
+          wedding={wedding}
+          submitted={invitation.submitted}
+          onOpen={() => setStarted(true)}
+          onDetails={openDetails}
+        />
+      )}
       {!editor && (
         <Invitation
           wedding={wedding}
           invitation={invitation}
+          fromCover={!started}
           outfit={look?.color ? getOutfitLabel(look) : undefined}
           onOutfitChange={() => setEditor("silk")}
         />

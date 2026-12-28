@@ -20,6 +20,7 @@ import css from "./Invitation.module.scss";
 type Props = {
   wedding: Wedding;
   invitation: ReturnType<typeof useInvitation>;
+  fromCover?: boolean;
   outfit?: string;
   onOutfitChange?: () => void;
 };
@@ -33,7 +34,7 @@ const withBack = (action: ReactNode, back: () => void) => (
   </div>
 );
 
-export const Invitation = ({ wedding, invitation, outfit, onOutfitChange }: Props) => {
+export const Invitation = ({ wedding, invitation, fromCover, outfit, onOutfitChange }: Props) => {
   const {
     open,
     screen,
@@ -119,7 +120,9 @@ export const Invitation = ({ wedding, invitation, outfit, onOutfitChange }: Prop
       if (result) {
         title = `Спасибо, ${result.name}!`;
         body = <ReplyResult wedding={wedding} guest={result} />;
-        actions = <Button onClick={close}>Продолжить прогулку</Button>;
+        actions = (
+          <Button onClick={close}>{fromCover ? "На обложку" : "Продолжить прогулку"}</Button>
+        );
         break;
       }
 

@@ -1,0 +1,112 @@
+@use "shared/styles/colors";
+@use "shared/styles/layout";
+@use "shared/styles/typography";
+
+.cover {
+  --focus-color: #{colors.$amber};
+
+  position: relative;
+  isolation: isolate;
+  align-items: center;
+  justify-content: space-between;
+  height: 100vh;
+  height: 100dvh;
+  padding: max(9dvh, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+    max(24px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  background: colors.$night;
+  color: colors.$ivory;
+
+  picture {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(transparent 72%, rgba(colors.$ink, 0.27));
+    }
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  header {
+    max-width: 720px;
+    text-wrap: balance;
+    text-shadow:
+      0 2px 6px rgba(colors.$ink, 0.8),
+      0 1px 3px colors.$night;
+  }
+
+  h1 {
+    line-height: 1.1;
+    font-size: typography.$fontSizeCover;
+  }
+
+  p {
+    font-size: typography.$fontSizeHeading;
+    line-height: 1.2;
+  }
+}
+
+.actions {
+  width: min(100%, 420px);
+}
+
+@media (width < 380px) {
+  .cover h1 {
+    font-size: typography.$fontSizeCoverSmall;
+  }
+}
+
+@media (width >= 600px) and (height >= 700px) {
+  .cover h1 {
+    font-size: typography.$fontSizeCoverLarge;
+  }
+
+  .cover p {
+    font-size: typography.$fontSizeLead;
+  }
+}
+
+@media (height < 700px) {
+  .cover {
+    padding-block: max(6dvh, env(safe-area-inset-top)) max(12px, env(safe-area-inset-bottom));
+  }
+
+  .cover .actions {
+    gap: layout.$sm;
+
+    button {
+      min-height: layout.$touchSize;
+    }
+  }
+}
+
+@include layout.landscape {
+  .cover h1 {
+    font-size: typography.$fontSizeTitle;
+  }
+
+  .cover p {
+    font-size: typography.$fontSizeBody;
+  }
+
+  .cover .actions {
+    flex-direction: row;
+    justify-content: center;
+    width: min(100%, 560px);
+
+    button {
+      flex: 1;
+      max-width: 320px;
+      font-size: typography.$fontSizeBody;
+    }
+  }
+}
