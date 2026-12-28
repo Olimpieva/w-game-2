@@ -1,0 +1,5 @@
+@use "layout";
+
+:export {
+  mobile: #{layout.$mobile};
+}

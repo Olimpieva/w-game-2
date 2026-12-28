@@ -1,0 +1,156 @@
+@use "shared/styles/colors";
+@use "shared/styles/layout";
+@use "shared/styles/paper";
+@use "shared/styles/typography";
+
+.backdrop,
+.viewport {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+}
+
+.backdrop {
+  background-color: colors.$backdrop;
+  opacity: calc(1 - var(--drawer-swipe-progress, 0));
+
+  &[data-starting-style],
+  &[data-ending-style] {
+    opacity: 0;
+  }
+}
+
+.viewport {
+  --keyboard: var(--drawer-keyboard-inset, 0px);
+
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  container-type: size;
+  bottom: var(--keyboard);
+  padding: max(layout.$sm, env(safe-area-inset-top)) max(layout.$sm, env(safe-area-inset-right))
+    max(layout.$sm, env(safe-area-inset-bottom) - var(--keyboard))
+    max(layout.$sm, env(safe-area-inset-left));
+  overflow: clip;
+  overscroll-behavior: none;
+}
+
+.modal {
+  @include paper.surface;
+
+  position: relative;
+  width: min(100%, 440px);
+  max-height: 100%;
+  min-width: 0;
+  padding: layout.$xxl layout.$md layout.$lg;
+  border: 2px solid colors.$ink;
+  border-radius: 20px;
+  color: colors.$ink;
+  box-shadow: 0 8px 24px rgba(colors.$ink, 0.32);
+  outline: none;
+}
+
+.mobile {
+  align-items: end;
+
+  .modal {
+    transform: translateY(0);
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      transform: translateY(100dvh);
+    }
+
+    &[data-swiping] {
+      transform: translateY(max(0px, var(--drawer-swipe-movement-y, 0px))) !important;
+      user-select: none;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .backdrop:not([data-swiping]) {
+    transition: opacity 180ms;
+  }
+
+  .mobile .modal:not([data-swiping]) {
+    transition: transform 200ms ease-out;
+  }
+}
+
+.header {
+  flex: none;
+  margin-bottom: layout.$md;
+  touch-action: pinch-zoom;
+}
+
+.close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: layout.$touchSize;
+  height: layout.$touchSize;
+  color: colors.$ink;
+  outline-offset: -6px;
+  border-radius: 50%;
+}
+
+.title {
+  padding-inline: 32px;
+  font-size: typography.$fontSizeHeading;
+  line-height: 1.2;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.customHeader {
+  padding-top: layout.$md;
+}
+
+.description {
+  margin-top: layout.$xs;
+  font-size: typography.$fontSizeBody;
+  line-height: 1.25;
+}
+
+.content {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  touch-action: pan-y pinch-zoom;
+  // Запас для обводки фокуса у крайних плиток.
+  padding: layout.$xs;
+  margin: -(layout.$xs);
+  scroll-padding: layout.$xs;
+}
+
+.actions {
+  flex: none;
+  margin-top: layout.$lg;
+
+  > button {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+@container (height < 400px) {
+  .modal {
+    padding-block: layout.$md;
+  }
+
+  .header {
+    margin-bottom: layout.$sm;
+  }
+
+  .customHeader {
+    padding: 0 32px;
+  }
+
+  .actions {
+    margin-top: layout.$sm;
+  }
+}

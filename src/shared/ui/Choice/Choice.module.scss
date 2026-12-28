@@ -1,0 +1,96 @@
+@use "shared/styles/colors";
+@use "shared/styles/layout";
+@use "shared/styles/typography";
+
+.choice {
+  position: relative;
+  min-width: 0;
+  min-height: layout.$touchSize;
+  padding: layout.$sm layout.$md;
+  border: 1px solid rgba(colors.$ink, 0.8);
+  border-radius: 12px;
+  background-color: rgba(colors.$ivory, 0.32);
+  color: colors.$ink;
+  font-size: typography.$fontSizeBody;
+  font-weight: 700;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+
+  &[data-checked] {
+    border-color: colors.$accent;
+    background-color: rgba(colors.$sage, 0.9);
+
+    .mark {
+      border-color: colors.$accent;
+    }
+
+    .checkbox {
+      background-color: colors.$accent;
+    }
+  }
+
+  &[data-disabled] {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.mark {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  margin-left: auto;
+  border: 2px solid colors.$ink;
+  background-color: colors.$ivory;
+}
+
+.tile {
+  flex-direction: column;
+  justify-content: center;
+  padding: layout.$sm;
+  text-align: center;
+
+  .mark {
+    position: absolute;
+    top: layout.$sm;
+    right: layout.$sm;
+  }
+}
+
+.checkbox {
+  border-radius: 4px;
+}
+
+.tick {
+  display: flex;
+  color: colors.$ivory;
+}
+
+.radio {
+  border-radius: 50%;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: colors.$accent;
+}
+
+@media (forced-colors: active) {
+  .tick {
+    color: CanvasText;
+    forced-color-adjust: none;
+  }
+
+  .dot {
+    background-color: CanvasText;
+    forced-color-adjust: none;
+  }
+}

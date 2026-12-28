@@ -1,0 +1,57 @@
+@use "shared/styles/colors";
+@use "shared/styles/layout";
+@use "shared/styles/paper";
+@use "shared/styles/typography";
+
+.button {
+  justify-content: center;
+  min-height: layout.$buttonHeight;
+  border: 1px solid colors.$ink;
+  padding: layout.$sm layout.$md;
+  border-radius: 14px;
+  font-size: typography.$fontSizeHeading;
+  font-weight: 700;
+  line-height: 1.2;
+  transition:
+    filter 120ms,
+    scale 120ms;
+  box-shadow:
+    0 2px 0 #412719,
+    0 4px 8px #2c151632,
+    inset 0 0 0 2px colors.$gold;
+
+  @media (hover: hover) {
+    &:enabled:hover {
+      filter: brightness(1.09);
+    }
+  }
+
+  &:enabled:active {
+    scale: 0.98;
+    filter: brightness(0.94);
+  }
+
+  &:disabled {
+    filter: saturate(0.5) brightness(0.85);
+    box-shadow: 0 1px 0 colors.$ink;
+  }
+}
+
+.primary {
+  color: colors.$ivory;
+  background: url("/src/assets/ui/paper.svg"), linear-gradient(#1b6564, colors.$accent);
+  text-shadow: 0 1px 1px #162820;
+  background-blend-mode: soft-light, normal;
+}
+
+.paper {
+  @include paper.surface;
+  color: colors.$ink;
+}
+
+.compact {
+  min-height: layout.$touchSize;
+  padding: layout.$sm;
+  font-size: typography.$fontSizeBody;
+  border-radius: 12px;
+}

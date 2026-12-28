@@ -1,0 +1,6 @@
+@for $step from 1 through 6 {
+  $size: $step * 4;
+  .gap-#{$size} {
+    gap: $size * 1px;
+  }
+}

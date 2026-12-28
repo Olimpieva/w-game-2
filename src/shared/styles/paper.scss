@@ -1,0 +1,7 @@
+@use "colors";
+
+@mixin surface {
+  background-color: colors.$paper;
+  background-image:
+    url("/src/assets/ui/paper.svg"), linear-gradient(125deg, #fff4e08c, #fff4e01f 55%, #ca853916);
+}

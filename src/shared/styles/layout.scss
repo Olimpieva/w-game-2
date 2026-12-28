@@ -1,0 +1,15 @@
+$xs: 4px;
+$sm: 8px;
+$md: 12px;
+$lg: 16px;
+$xl: 20px;
+$xxl: 24px;
+$touchSize: 44px;
+$buttonHeight: 52px;
+$mobile: "(max-width: 768px), (pointer: coarse) and (max-height: 540px)";
+
+@mixin landscape {
+  @media (max-height: 540px) and (orientation: landscape) {
+    @content;
+  }
+}

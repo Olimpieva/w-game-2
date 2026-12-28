@@ -1,0 +1,91 @@
+@use "fonts";
+@use "shared/styles/colors";
+@use "shared/styles/typography";
+@use "shared/styles/common";
+@use "shared/styles/indents";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+}
+
+html,
+body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+body {
+  color: colors.$ink;
+  background-color: colors.$night;
+  font: 500 #{typography.$fontSizeBody}/ 1.3 typography.$bodyFont;
+  font-variant-numeric: lining-nums;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+
+#root {
+  isolation: isolate;
+}
+
+:where(button, input, textarea) {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+
+  &:disabled {
+    cursor: default;
+  }
+}
+
+img,
+canvas,
+svg {
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus-color, #{colors.$focus});
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+#root > h1 {
+  min-height: 100vh;
+  min-height: 100dvh;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  color: colors.$ivory;
+  font: 400 #{typography.$fontSizeTitle}/ 1.2 typography.$sceneFont;
+}
