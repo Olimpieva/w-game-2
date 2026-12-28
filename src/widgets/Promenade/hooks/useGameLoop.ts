@@ -1,39 +1,35 @@
 import { useLayoutEffect, useRef, useState } from "react";
 
 import type { GuestLook } from "entities/guest";
-import { stops, walkEnd, walkStart } from "entities/stage";
+import { getWaypoint, move, walkSpeed } from "entities/player";
+import { walkStart } from "entities/stage";
 
 import { useArtwork } from "./useArtwork";
 import { useMovement } from "./useMovement";
 import type { SceneFrame } from "../scene";
 
-const cameraSpeed = 1;
-const wardrobe = stops.findIndex(({ id }) => id === "silk");
-
-const getEditor = (position: number) => {
-  const index = Math.floor(position + 0.08);
-  const { id } = stops[index];
-  if (position > index + 0.68 || (id !== "mirror" && id !== "silk")) return null;
-  return id;
+type Options = {
+  paused: boolean;
+  look: GuestLook | null;
 };
 
-type Options = { paused: boolean; look: GuestLook | null };
+const initialFrame: SceneFrame = {
+  position: walkStart,
+  active: walkStart,
+  direction: 0,
+  facing: 1,
+  light: 1,
+  reducedMotion: false,
+  guest: null,
+};
 
 export const useGameLoop = ({ paused, look }: Options) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const titleRef = useRef<HTMLDivElement>(null);
   const controlsRef = useRef<HTMLDivElement>(null);
-  const frameRef = useRef<SceneFrame>({
-    position: walkStart,
-    direction: 0,
-    facing: 1,
-    reducedMotion: false,
-    guest: null,
-  });
-  const [editor, setEditor] = useState(() => getEditor(walkStart));
+  const frameRef = useRef({ ...initialFrame, greeted: walkStart as number | null });
 
-  const [atStart, setAtStart] = useState(true);
-  const [atEnd, setAtEnd] = useState(false);
+  const [waypoint, setWaypoint] = useState(() => getWaypoint(walkStart));
   const { scene, guest, failed, setFailed, loading, retry } = useArtwork(look);
   const { bind, inputRef } = useMovement(paused || !guest || loading || failed);
 
@@ -45,9 +41,10 @@ export const useGameLoop = ({ paused, look }: Options) => {
 
     const frame = frameRef.current;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const draw = () => scene.draw({ ...frame, guest });
     let animation = 0;
     let last = performance.now();
+
+    const draw = () => scene.draw({ ...frame, guest });
 
     const resize = () => {
       const top = canvas.getBoundingClientRect().top;
@@ -69,39 +66,43 @@ export const useGameLoop = ({ paused, look }: Options) => {
       last = now;
       animation = requestAnimationFrame(tick);
       const input = inputRef.current;
-      if (!input) {
-        if (frame.direction) {
-          frame.direction = 0;
-          draw();
-        }
-        return;
-      }
-      if (!time) return;
+      if (!input && !frame.direction && frame.light === Number(frame.active !== null)) return;
 
-      const travel = time * cameraSpeed;
-      const distance = input.source === null ? Math.min(input.remaining, travel) : travel;
-      input.remaining = Math.max(0, input.remaining - distance);
-      const next = frame.position + input.direction * distance;
-      const reachedWardrobe =
-        (frame.position < wardrobe && next >= wardrobe) ||
-        (frame.position > wardrobe && next <= wardrobe);
-      const position = reachedWardrobe ? wardrobe : Math.max(walkStart, Math.min(walkEnd, next));
-      frame.position = position;
-      frame.facing = input.direction;
-      setEditor(getEditor(position));
-      setAtStart(position === walkStart);
-      setAtEnd(position === walkEnd);
-      if (
-        reachedWardrobe ||
-        position === walkStart ||
-        position === walkEnd ||
-        (!input.remaining && input.source === null)
-      ) {
-        inputRef.current = null;
-        frame.direction = 0;
-      } else {
-        frame.direction = input.direction;
+      frame.direction = 0;
+      if (input && time > 0) {
+        const previous = getWaypoint(frame.position);
+        const travel = time * walkSpeed;
+        const distance = input.source === null ? Math.min(input.remaining, travel) : travel;
+        input.remaining = Math.max(0, input.remaining - distance);
+        const step = move(frame, input.direction, distance);
+        const next = getWaypoint(step.position);
+        frame.position = step.position;
+        frame.greeted = step.greeted;
+        frame.facing = input.direction;
+        frame.active = next.active;
+        if (
+          previous.active !== next.active ||
+          previous.atStart !== next.atStart ||
+          previous.atEnd !== next.atEnd
+        ) {
+          setWaypoint(state => ({
+            ...next,
+            progress: state.progress > next.progress ? state.progress : next.progress,
+          }));
+        }
+
+        if (step.stopped || (!input.remaining && input.source === null)) {
+          inputRef.current = null;
+        } else {
+          frame.direction = input.direction;
+        }
       }
+
+      const change = frame.reducedMotion ? 1 : time / 0.25;
+      frame.light =
+        frame.active !== null
+          ? Math.min(1, frame.light + change)
+          : Math.max(0, frame.light - change);
       draw();
     };
 
@@ -110,14 +111,22 @@ export const useGameLoop = ({ paused, look }: Options) => {
     motion.addEventListener("change", resize);
     resize();
     if (!paused) animation = requestAnimationFrame(tick);
-
     return () => {
       observer.disconnect();
       motion.removeEventListener("change", resize);
       cancelAnimationFrame(animation);
       frame.direction = 0;
     };
-  }, [scene, guest, paused, failed, setFailed, inputRef]);
+  }, [scene, paused, failed, setFailed, inputRef, guest]);
 
-  return { canvasRef, controlsRef, titleRef, atStart, atEnd, editor, bind, failed, retry, loading };
+  return {
+    canvasRef,
+    controlsRef,
+    titleRef,
+    waypoint,
+    bind,
+    failed,
+    retry,
+    loading,
+  };
 };

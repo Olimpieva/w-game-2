@@ -1,5 +1,6 @@
 import { useState } from "react";
 
+import { wedding } from "config/wedding";
 import type { GuestLook } from "entities/guest";
 import { GuestEditor, Promenade } from "widgets";
 
@@ -22,7 +23,7 @@ export const MainPage = () => {
 
   return (
     <main>
-      <Promenade look={look} name={name} paused={!!editor} onAction={setEditor} />
+      <Promenade wedding={wedding} look={look} name={name} paused={!!editor} onAction={setEditor} />
       {editor && (
         <GuestEditor
           mode={editor}

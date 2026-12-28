@@ -33,8 +33,8 @@ export const createScene = async () => {
 
     render = frame => {
       const night = drawRiver(frame.position);
-      drawStops(ctx, camera, images, frame.position);
-      drawActors(ctx, camera, frame);
+      drawStops(ctx, camera, images, frame);
+      drawActors(ctx, camera, images, frame);
       ctx.globalAlpha = 0.76 - night * 0.68;
       ctx.fillStyle = shade;
       ctx.fillRect(0, 0, width, height * 0.36);

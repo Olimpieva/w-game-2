@@ -1,35 +1,37 @@
 import cn from "classnames";
 
+import type { Wedding } from "config/wedding";
 import type { GuestLook } from "entities/guest";
+import { stops } from "entities/stage";
 import { Button, Icon } from "shared/ui";
 
+import { Lanterns } from "./components";
 import { useGameLoop } from "./hooks/useGameLoop";
+import { getHeading } from "./Promenade.utils";
 
 import css from "./Promenade.module.scss";
 
 type Props = {
+  wedding: Wedding;
   name: string;
   look: GuestLook | null;
   paused: boolean;
   onAction: (id: "mirror" | "silk") => void;
 };
 
-export const Promenade = ({ look, name, paused, onAction }: Props) => {
-  const { canvasRef, controlsRef, titleRef, atStart, atEnd, editor, bind, failed, retry, loading } =
-    useGameLoop({ paused, look });
+export const Promenade = ({ wedding, look, name, paused, onAction }: Props) => {
+  const { canvasRef, controlsRef, titleRef, waypoint, bind, failed, retry, loading } = useGameLoop({
+    paused,
+    look,
+  });
+  const { id, action } = stops[waypoint.index];
+  const { title, subtitle } = getHeading(id, wedding, look ? name : "");
+  const editor = id === "mirror" || id === "silk" ? id : null;
+  const available = waypoint.active !== null && !!editor && !loading && !failed;
   const disabled = loading || failed || !look;
-  const available = !!editor && !loading && !failed;
-  const editing = editor === "mirror" ? !!look : !!look?.color;
-  let title = "Город фонарей";
-  let caption = "";
-  if (editor === "mirror") {
-    title = "Зеркальная лавка";
-    caption = editing ? "Изменить персонажа" : "Выбрать персонажа";
-  }
-  if (editor === "silk") {
-    title = "Дресс-код";
-    caption = editing ? "Сменить наряд" : "Выбрать наряд";
-  }
+  const editing = (id === "mirror" && !!look) || (id === "silk" && !!look?.color);
+  let caption: string = action;
+  if (editing) caption = id === "mirror" ? "Изменить персонажа" : "Сменить наряд";
 
   const activate = () => {
     if (editor) onAction(editor);
@@ -38,9 +40,12 @@ export const Promenade = ({ look, name, paused, onAction }: Props) => {
   return (
     <section className={css.scene} aria-label="Прогулка по набережной">
       <canvas ref={canvasRef} className={css.canvas} aria-hidden />
-      <div className={css.heading} ref={titleRef} aria-live="polite">
-        <h1>{title}</h1>
-        <p>{name}</p>
+      <div className={css.header} ref={titleRef}>
+        <Lanterns progress={waypoint.progress} />
+        <div className={css.heading} aria-live="polite">
+          <h1>{title}</h1>
+          <p>{subtitle}</p>
+        </div>
       </div>
       {(loading || failed) && (
         <div role="status" className={cn("stack gap-16", css.status)}>
@@ -50,7 +55,7 @@ export const Promenade = ({ look, name, paused, onAction }: Props) => {
               <Button onClick={retry}>Попробовать снова</Button>
             </>
           ) : (
-            "Загружаем набережную…"
+            "Зажигаем фонарики…"
           )}
         </div>
       )}
@@ -72,12 +77,14 @@ export const Promenade = ({ look, name, paused, onAction }: Props) => {
         >
           {caption}
         </Button>
-        <Button compact variant="paper" disabled={disabled || atStart} {...bind(-1)}>
+        <Button compact variant="paper" disabled={disabled || waypoint.atStart} {...bind(-1)}>
           <Icon name="arrowLeft" size={24} /> Назад
         </Button>
-        <Button compact disabled={disabled || atEnd} {...bind(1)}>
-          Вперёд <Icon name="arrowRight" size={24} />
-        </Button>
+        {!waypoint.atEnd && (
+          <Button compact disabled={disabled} {...bind(1)}>
+            Вперёд <Icon name="arrowRight" size={24} />
+          </Button>
+        )}
       </div>
     </section>
   );

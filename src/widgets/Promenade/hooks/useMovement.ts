@@ -7,9 +7,8 @@ import {
   type PointerEvent,
 } from "react";
 
+import { stepDistance } from "entities/player";
 import type { Direction } from "entities/stage";
-
-const stepDistance = 0.5;
 
 type Input = {
   source: string | number | null;

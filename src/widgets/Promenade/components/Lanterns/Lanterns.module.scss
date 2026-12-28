@@ -1,0 +1,113 @@
+@use "shared/styles/colors";
+@use "shared/styles/layout";
+
+.rope {
+  --sag: clamp(12px, 7vw - 18px, 36px);
+  --height: min(36px, 4.5dvh);
+  --spread: 1;
+  --drop: 5px;
+
+  position: relative;
+  width: 100vw;
+  height: calc(var(--height) + 21px);
+  margin-top: layout.$sm;
+  margin-left: calc(50% - 50vw);
+  pointer-events: none;
+
+  // На больших экранах удлиняется сам шнур, шаг между фонарями ограничен.
+  @supports (opacity: calc(1px / 1px)) {
+    --spread: min(1, 648px / 100vw);
+  }
+}
+
+.arc {
+  position: absolute;
+  inset: calc(16px - var(--sag)) 0 auto;
+  height: var(--sag);
+}
+
+.cord {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  filter: drop-shadow(0 1px 1px rgba(colors.$ink, 0.4));
+
+  path {
+    vector-effect: non-scaling-stroke;
+  }
+}
+
+.edge {
+  stroke: colors.$ink;
+  stroke-width: 3;
+}
+
+.thread {
+  stroke: #bd8050;
+  stroke-width: 1.6;
+}
+
+.highlight {
+  stroke: colors.$gold;
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+}
+
+.tie {
+  // Точки подвеса следуют той же параболе, что и шнур, при любой ширине экрана.
+  --x: calc(var(--position) * var(--spread));
+
+  position: absolute;
+  left: calc(50% * (1 + var(--x)));
+  top: calc(100% * (1 - var(--x) * var(--x)));
+  width: 3px;
+  height: var(--drop);
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, colors.$ink, colors.$gold, colors.$ink);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -2px -1px auto;
+    height: 5px;
+    border: 1px solid colors.$ink;
+    border-radius: 2px;
+    background: colors.$gold;
+  }
+}
+
+.lantern {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  height: var(--height);
+  transform: translate(-50%, -10%);
+  filter: drop-shadow(0 1px 2px #1222327a);
+}
+
+.lit {
+  filter: drop-shadow(0 0 6px rgba(colors.$amber, 0.8));
+}
+
+@include layout.landscape {
+  .rope {
+    --sag: 8px;
+    --height: 20px;
+    --spread: 0.36;
+    --drop: 8px;
+
+    margin-top: 0;
+    height: 40px;
+  }
+
+  .arc {
+    top: 0;
+  }
+
+  @media (width < 560px) {
+    .rope {
+      --spread: 1;
+    }
+  }
+}

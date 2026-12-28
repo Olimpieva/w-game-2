@@ -1,5 +1,11 @@
 {
   "sprites": {
+    "sparrow-up": { "file": "sparrow.png", "rect": [42, 40, 444, 416] },
+    "sparrow-level": { "file": "sparrow.png", "rect": [530, 38, 444, 416] },
+    "sparrow-down": { "file": "sparrow.png", "rect": [1041, 38, 444, 416] },
+    "sparrow-letter": { "file": "sparrow.png", "rect": [526, 560, 455, 376] },
+    "lantern-off": { "file": "lanterns.png", "rect": [84, 65, 412, 606] },
+    "lantern-on": { "file": "lanterns.png", "rect": [620, 65, 412, 606] },
     "arch": { "file": "arch-sakura.png", "rect": [24, 40, 1206, 1176] }
   }
 }
