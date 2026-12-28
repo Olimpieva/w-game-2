@@ -1,0 +1,61 @@
+@use "shared/styles/layout";
+@use "shared/styles/colors";
+@use "shared/styles/typography";
+
+.panel:is([data-nested-dialog-open], [data-nested-drawer-open])::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-color: colors.$backdrop;
+}
+
+.body {
+  outline: none;
+}
+
+.reply {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.map {
+  width: 100%;
+  max-height: 60dvh;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+@container (height < 480px) {
+  .reply {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+
+    button {
+      min-height: layout.$touchSize;
+      font-size: typography.$fontSizeBody;
+      padding: layout.$xs;
+    }
+  }
+}
+
+// В альбомной ориентации над клавиатурой оставляем место для ввода.
+@container (height < 264px) and (width >= 520px) {
+  .panel:has(input[autocomplete="name"], textarea) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    column-gap: layout.$md;
+    width: min(100%, 760px);
+
+    > header {
+      grid-column: 1 / -1;
+    }
+
+    > footer {
+      align-self: center;
+      margin-top: 0;
+    }
+  }
+}

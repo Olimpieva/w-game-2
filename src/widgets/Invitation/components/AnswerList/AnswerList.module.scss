@@ -1,0 +1,39 @@
+@use "shared/styles/layout";
+@use "shared/styles/colors";
+@use "shared/styles/typography";
+
+.answer,
+.outfit {
+  background-color: rgba(colors.$ivory, 0.38);
+  border: 1px solid colors.$edge;
+  border-radius: 12px;
+  padding: layout.$xs layout.$md;
+  text-align: left;
+  min-height: layout.$touchSize;
+  overflow-wrap: anywhere;
+
+  &:enabled:hover {
+    background-color: rgba(colors.$sage, 0.55);
+  }
+}
+
+.image {
+  width: 22%;
+  height: min(60px, 6.5dvh);
+  flex: none;
+}
+
+.content,
+.outfit > span:first-of-type {
+  flex: 1;
+}
+
+.content strong {
+  font-size: typography.$fontSizeHeading;
+}
+
+.empty {
+  color: colors.$accent;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

@@ -1,0 +1,46 @@
+@use "shared/styles/layout";
+@use "shared/styles/colors";
+@use "shared/styles/typography";
+
+.comment {
+  font-size: typography.$fontSizeHeading;
+  font-weight: 700;
+}
+
+.comment textarea {
+  width: 100%;
+  min-height: layout.$touchSize;
+  padding: layout.$md;
+  border: 1px solid colors.$edge;
+  font-size: typography.$fontSizeBody;
+  font-weight: 500;
+  resize: vertical;
+  background-color: rgba(colors.$ivory, 0.6);
+  border-radius: 12px;
+}
+
+.missing {
+  list-style: none;
+  padding: 0;
+  border-block: 1px solid rgba(colors.$edge, 0.64);
+  font-weight: 700;
+
+  li {
+    padding: layout.$sm;
+  }
+
+  li + li {
+    border-top: 1px solid rgba(colors.$edge, 0.36);
+  }
+}
+
+@container (height < 480px) {
+  .comment textarea {
+    height: 96px;
+  }
+}
+
+.optional {
+  font-size: typography.$fontSizeBody;
+  font-weight: 400;
+}

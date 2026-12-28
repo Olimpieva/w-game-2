@@ -49,6 +49,15 @@
   color: colors.$ink;
 }
 
+.text {
+  justify-content: center;
+  min-height: layout.$touchSize;
+  color: colors.$accent;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 700;
+}
+
 .compact {
   min-height: layout.$touchSize;
   padding: layout.$sm;

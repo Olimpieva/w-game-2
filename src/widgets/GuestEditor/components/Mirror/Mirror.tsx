@@ -55,7 +55,7 @@ export const Mirror = ({ name, look, onSave, onClose }: Props) => {
             required
             name="name"
             autoComplete="given-name"
-            placeholder="Ваше имя"
+            placeholder="Ваше имя, фамилия и отчество"
             maxLength={64}
             value={guestName}
             onChange={event => setGuestName(event.target.value)}

@@ -1,0 +1,93 @@
+@use "shared/styles/layout";
+@use "shared/styles/colors";
+@use "shared/styles/typography";
+
+.details {
+  overflow-wrap: anywhere;
+
+  h2 {
+    font-size: typography.$fontSizeTitle;
+    line-height: 1.15;
+  }
+
+  h3,
+  time {
+    font-size: typography.$fontSizeHeading;
+    font-weight: 700;
+  }
+}
+
+.restaurant {
+  width: 100%;
+  height: auto;
+  max-height: clamp(100px, 16dvh, 156px);
+  object-fit: cover;
+  object-position: center 20%;
+  border-radius: 16px;
+  mask-image: radial-gradient(ellipse 75% 74%, black 70%, transparent 98%);
+}
+
+.map {
+  justify-content: center;
+  margin: 0 auto -8px;
+  min-height: layout.$touchSize;
+  color: colors.$accent;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 700;
+}
+
+.schedule {
+  list-style: none;
+  padding: 0;
+
+  li {
+    padding: 4px 12px;
+    border-radius: 10px;
+    border: 1px solid colors.$edge;
+    text-align: left;
+  }
+
+  > li > svg {
+    width: 18%;
+    height: clamp(24px, 3.75dvh, 36px);
+    flex: none;
+  }
+
+  time {
+    padding-left: 12px;
+    border-left: 1px solid colors.$edge;
+    font-size: typography.$fontSizeBody;
+  }
+}
+
+.palette {
+  h3::before,
+  h3::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(colors.$edge, 0.6));
+  }
+
+  h3::after {
+    transform: scaleX(-1);
+  }
+
+  ul {
+    padding: 0;
+    list-style: none;
+    align-items: flex-start;
+  }
+
+  li {
+    flex: 1;
+    align-items: center;
+    font-size: typography.$fontSizeCaption;
+  }
+
+  svg {
+    width: 100%;
+    height: clamp(56px, 7.5dvh, 80px);
+  }
+}

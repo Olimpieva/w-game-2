@@ -1,0 +1,32 @@
+@use "shared/styles/layout";
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: layout.$sm;
+}
+
+.image {
+  width: 90%;
+  height: min(96px, 12dvh);
+}
+
+.tiles:has(> :nth-child(10)) .image {
+  height: clamp(44px, 7.5dvh, 84px);
+}
+
+.transport {
+  width: 28%;
+  flex: none;
+}
+
+@include layout.landscape {
+  .tiles:has(> :nth-child(6)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .image {
+    height: 48px;
+    max-width: 64%;
+  }
+}

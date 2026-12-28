@@ -40,12 +40,19 @@
   height: 100%;
 }
 
+.details,
 .controls {
   width: min(100%, 420px);
 }
 
 .header {
   width: min(100%, 648px);
+}
+
+.details {
+  position: relative;
+  z-index: 1;
+  margin-inline: auto;
 }
 
 .heading {
@@ -144,6 +151,7 @@
     row-gap: 4px;
   }
 
+  .details,
   .action {
     min-height: layout.$touchSize;
     font-size: typography.$fontSizeBody;

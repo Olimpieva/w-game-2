@@ -1,0 +1,92 @@
+@use "shared/styles/colors";
+@use "shared/styles/layout";
+@use "shared/styles/typography";
+
+.postcard {
+  align-items: center;
+  text-wrap: balance;
+
+  p {
+    max-width: 32ch;
+  }
+}
+
+.art {
+  position: relative;
+  width: min(100%, 336px);
+  aspect-ratio: 2.8;
+
+  > svg {
+    position: absolute;
+  }
+}
+
+.left,
+.right {
+  width: 43%;
+  bottom: 0;
+}
+
+.left {
+  left: 0;
+  transform: rotate(30deg);
+  transform-origin: 40% 60%;
+}
+
+.right {
+  right: 5%;
+  transform: scaleX(-1) rotate(26deg);
+  transform-origin: 60% 60%;
+}
+
+.messenger {
+  left: 21%;
+  width: 36%;
+  top: 0;
+}
+
+.friend {
+  right: 21%;
+  width: 26%;
+  top: 6%;
+  transform: scaleX(-1);
+}
+
+.signature {
+  color: colors.$accent;
+
+  strong {
+    font-size: typography.$fontSizeLead;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .postcard {
+    animation: unfold 240ms ease-out;
+  }
+}
+
+@keyframes unfold {
+  from {
+    opacity: 0;
+    translate: 0 layout.$sm;
+  }
+}
+
+@include layout.landscape {
+  .postcard {
+    gap: layout.$sm;
+  }
+
+  .art {
+    width: 184px;
+  }
+
+  .signature {
+    display: block;
+
+    strong {
+      font-size: typography.$fontSizeHeading;
+    }
+  }
+}

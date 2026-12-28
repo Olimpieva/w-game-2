@@ -64,7 +64,7 @@ export const stops = [
     center: 0.644,
     height: 0.435,
     maxWidth: 0.735,
-    action: "Выбрать десерт",
+    action: "Выбрать торт",
   },
   {
     id: "transfer",
