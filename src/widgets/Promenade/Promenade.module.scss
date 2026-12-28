@@ -1,0 +1,109 @@
+@use "shared/styles/colors";
+@use "shared/styles/layout";
+@use "shared/styles/typography";
+
+.scene {
+  --focus-color: #{colors.$amber};
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  height: 100vh;
+  height: 100dvh;
+  isolation: isolate;
+  overflow: hidden;
+  padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+    max(20px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  text-align: center;
+  color: colors.$ivory;
+  background: linear-gradient(colors.$night, #477786 60%, #50352d);
+  user-select: none;
+  -webkit-user-select: none;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    z-index: -1;
+    height: calc(132px + env(safe-area-inset-bottom));
+    background: linear-gradient(transparent, #28192170 55%, #231721c9);
+  }
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+}
+
+.heading {
+  padding: layout.$sm layout.$xs 0;
+  text-shadow:
+    0 1px 2px #112034,
+    0 2px 4px #112034,
+    0 1px 8px #132038,
+    0 0 16px #132038;
+
+  h1 {
+    font: 400 #{typography.$fontSizeTitle}/ 1.125 typography.$sceneFont;
+    text-wrap: balance;
+
+    @media (width < 360px) {
+      font-size: typography.$fontSizeTitleSmall;
+    }
+  }
+}
+
+.controls {
+  width: min(100%, 420px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: layout.$xl;
+
+  button {
+    touch-action: none;
+  }
+}
+
+.status {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  font-size: typography.$fontSizeHeading;
+  width: min(86%, 320px);
+  padding: 16px;
+  border-radius: 16px;
+  background: rgba(colors.$night, 0.9);
+}
+
+@media (height < 700px) {
+  .scene {
+    padding-top: max(8px, env(safe-area-inset-top));
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+  }
+}
+
+@include layout.landscape {
+  .scene {
+    padding-top: max(4px, env(safe-area-inset-top));
+    padding-bottom: max(8px, env(safe-area-inset-bottom));
+  }
+
+  .heading {
+    padding-top: 0;
+
+    h1 {
+      font-size: typography.$fontSizeLead;
+    }
+
+    @media (width < 640px) {
+      h1 {
+        font-size: typography.$fontSizeHeading;
+      }
+    }
+  }
+}
