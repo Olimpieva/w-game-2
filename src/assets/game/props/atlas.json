@@ -3,9 +3,18 @@
     "sparrow-up": { "file": "sparrow.png", "rect": [42, 40, 444, 416] },
     "sparrow-level": { "file": "sparrow.png", "rect": [530, 38, 444, 416] },
     "sparrow-down": { "file": "sparrow.png", "rect": [1041, 38, 444, 416] },
+    "sparrow-rest": { "file": "sparrow.png", "rect": [99, 632, 300, 275] },
     "sparrow-letter": { "file": "sparrow.png", "rect": [526, 560, 455, 376] },
+    "postbox": { "file": "postbox.png", "rect": [86, 56, 574, 2034] },
     "lantern-off": { "file": "lanterns.png", "rect": [84, 65, 412, 606] },
     "lantern-on": { "file": "lanterns.png", "rect": [620, 65, 412, 606] },
-    "arch": { "file": "arch-sakura.png", "rect": [24, 40, 1206, 1176] }
+    "arch": { "file": "arch-sakura.png", "rect": [24, 40, 1206, 1176] },
+    "chimes": { "file": "chimes.webp", "rect": [0, 0, 957, 1176] },
+    "kiss": { "file": "kiss-couple.webp", "rect": [0, 0, 480, 680] },
+    "calendar": { "file": "calendar.png", "rect": [130, 16, 1000, 1232] },
+    "woman-letter": { "file": "farewell.png", "rect": [30, 59, 425, 790] },
+    "woman-wave": { "file": "farewell.png", "rect": [510, 59, 338, 790] },
+    "man-letter": { "file": "farewell.png", "rect": [858, 25, 438, 824] },
+    "man-wave": { "file": "farewell.png", "rect": [1322, 25, 395, 824] }
   }
 }

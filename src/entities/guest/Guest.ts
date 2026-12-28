@@ -77,6 +77,7 @@ const compose = (
   const drawHead = (start: number, end: number) => {
     context.save();
     context.translate(x, y);
+    if (body.arm) context.rotate(-0.16);
     context.scale(scale, scale);
     const w = portrait.width;
     const h = end - start;
@@ -87,6 +88,10 @@ const compose = (
   // Длинные пряди за плечами, лицо и чёлка поверх воротника.
   if (head.split) drawHead(head.split, portrait.height);
   drawNeck(context, body, tone);
+  if (body.arm) {
+    const w = width - body.arm;
+    context.drawImage(outfit, body.arm, 0, w, bottom, body.arm, 0, w, bottom);
+  }
   if (bottom > cut) {
     const w = right - left;
     const h = bottom - cut;
@@ -130,4 +135,17 @@ export const preloadOutfits = async (look: GuestLook) => {
 
   // Все пять поз одного наряда лежат на одном листе. Холсты соберём только для выбранного.
   await Promise.all(OUTFIT_COLORS.map(color => loadImage(getBodies({ ...look, color })[0].url)));
+};
+
+export const loadFarewell = async (look: GuestLook, sent: boolean) => {
+  // У повседневных нарядов нет поз с письмом. Сохраняем выбранный образ.
+  if (!look.color) return (await loadGuestFrames(look))[0];
+
+  const { getFarewell, getHead } = await import("./Guest.layers");
+  const [frame] = await composeFrames(
+    look,
+    [getFarewell(look.model, look.color, sent)],
+    getHead(look),
+  );
+  return frame;
 };

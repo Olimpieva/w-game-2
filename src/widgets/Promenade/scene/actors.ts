@@ -1,9 +1,10 @@
 import { sprites as props } from "assets/game/props/atlas.json";
 import type { GuestFrame } from "entities/guest";
-import type { Direction } from "entities/stage";
+import { stops, walkEnd, type Direction } from "entities/stage";
 
-import type { Camera } from "./camera";
+import { getStandX, type Camera } from "./camera";
 import type { Images } from "./images";
+import { gateIndex } from "./portal";
 import { drawShadow } from "./sprites";
 
 export type SceneFrame = {
@@ -12,11 +13,16 @@ export type SceneFrame = {
   facing: Direction;
   active: number | null;
   light: number;
+  portalReveal: number;
+  ceremonyTime: number;
   reducedMotion: boolean;
   guest: GuestFrame[] | null;
+  goodbye: GuestFrame | null;
+  fireworks?: number;
 };
 
 const wings = ["sparrow-up", "sparrow-level", "sparrow-down", "sparrow-level"] as const;
+const transfer = stops.findIndex(({ id }) => id === "transfer");
 
 const drawBird = (
   ctx: CanvasRenderingContext2D,
@@ -50,15 +56,18 @@ export const drawActors = (
   { sparrow }: Images,
   frame: SceneFrame,
 ) => {
-  const { width, unit, stageWidth, feet } = camera;
-  const { position, direction, facing, reducedMotion, guest } = frame;
+  const { width, unit, stageWidth, feet, base } = camera;
+  const { position, direction, facing, reducedMotion, guest, goodbye } = frame;
   const walking = direction !== 0 && !reducedMotion;
   const pose = walking ? 1 + (Math.floor(position * 24) % 4) : 0;
-  const x = width / 2 - stageWidth * 0.336;
+  const proximity = (index: number) => Math.max(0, 1 - 2 * Math.abs(position - index));
+  const inset = 0.336 + 0.038 * proximity(transfer) + 0.027 * proximity(gateIndex);
+  const x = width / 2 - stageWidth * inset;
   const size = unit * 0.294;
+  const atLetter = position === walkEnd && !direction;
 
   if (guest) {
-    const actor = guest[pose];
+    const actor = atLetter && goodbye ? goodbye : guest[pose];
     const scale = size / actor.height;
 
     drawShadow(ctx, x + size * 0.035, feet - unit * 0.008, size * 0.27, 0.19, 0.45);
@@ -70,13 +79,28 @@ export const drawActors = (
     ctx.restore();
   }
 
+  if (stops[Math.round(position)].id === "ceremony") return;
+  if (atLetter) {
+    const boxX = getStandX(camera, position, walkEnd);
+    drawBird(
+      ctx,
+      sparrow,
+      props["sparrow-rest"].rect,
+      boxX,
+      base - unit * (stops[walkEnd].height - 0.006),
+      unit * 0.071,
+      1,
+    );
+    return;
+  }
+
   const wing = walking ? Math.floor(position * 16) % 4 : 1;
   const key = position === 0 ? "sparrow-letter" : wings[wing];
   drawBird(
     ctx,
     sparrow,
     props[key].rect,
-    x + facing * stageWidth * 0.065,
+    x + facing * stageWidth * (0.065 - 0.052 * proximity(gateIndex) - 0.06 * proximity(transfer)),
     feet - size - unit * 0.031,
     unit * 0.06,
     facing,

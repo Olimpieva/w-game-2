@@ -1,6 +1,7 @@
 const transferTime = "23:00";
 
 export const wedding = {
+  couple: "Соня и Костя",
   date: "2027-07-17",
   venue: {
     name: "Ресторан «Сахалин»",

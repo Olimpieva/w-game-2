@@ -1,0 +1,18 @@
+{
+  "woman-letter": {"neck":[186,107,34],"height":99,"cut":125,"trim":[169,206,136],"arm":290},
+  "woman-wave": {"neck":[151,105,34],"height":97,"cut":125,"trim":[135,168,137],"arm":216},
+  "man-letter": {"neck":[170,115,44],"height":102,"cut":132,"trim":[148,193,142],"arm":265},
+  "man-wave": {"neck":[155,114,49],"height":101,"cut":131,"trim":[130,181,141],"arm":226},
+  "woman-letter-brown": {"file":"farewell-brown.png","rect":[30,59,425,790],"neck":[186,107,34],"height":99,"cut":125,"trim":[169,206,136],"arm":290},
+  "woman-wave-brown": {"file":"farewell-brown.png","rect":[510,59,338,790],"neck":[151,105,34],"height":97,"cut":125,"trim":[135,168,137],"arm":216},
+  "man-letter-brown": {"file":"farewell-brown.png","rect":[858,25,438,824],"neck":[170,115,44],"height":102,"cut":132,"trim":[148,193,142],"arm":265},
+  "man-wave-brown": {"file":"farewell-brown.png","rect":[1322,25,395,824],"neck":[155,114,49],"height":101,"cut":131,"trim":[130,181,141],"arm":226},
+  "woman-letter-sage": {"file":"farewell-sage.png","rect":[30,59,425,790],"neck":[186,107,34],"height":99,"cut":125,"trim":[169,206,136],"arm":290},
+  "woman-wave-sage": {"file":"farewell-sage.png","rect":[510,59,338,790],"neck":[151,105,34],"height":97,"cut":125,"trim":[135,168,137],"arm":216},
+  "man-letter-sage": {"file":"farewell-sage.png","rect":[858,25,438,824],"neck":[170,115,44],"height":102,"cut":132,"trim":[148,193,142],"arm":265},
+  "man-wave-sage": {"file":"farewell-sage.png","rect":[1322,25,395,824],"neck":[155,114,49],"height":101,"cut":131,"trim":[130,181,141],"arm":226},
+  "woman-letter-terracotta": {"file":"farewell-terracotta.png","rect":[30,59,425,790],"neck":[186,107,34],"height":99,"cut":125,"trim":[169,206,136],"arm":290},
+  "woman-wave-terracotta": {"file":"farewell-terracotta.png","rect":[510,59,338,790],"neck":[151,105,34],"height":97,"cut":125,"trim":[135,168,137],"arm":216},
+  "man-letter-terracotta": {"file":"farewell-terracotta.png","rect":[858,25,438,824],"neck":[170,115,44],"height":102,"cut":132,"trim":[148,193,142],"arm":265},
+  "man-wave-terracotta": {"file":"farewell-terracotta.png","rect":[1322,25,395,824],"neck":[155,114,49],"height":101,"cut":131,"trim":[130,181,141],"arm":226}
+}

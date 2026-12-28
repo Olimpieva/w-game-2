@@ -1,5 +1,5 @@
-// Центр по горизонтали и высота в долях кадра. Зеркало и дата делят первый фонарь,
-// обе лавки банкета — шестой, трансфер и письмо — восьмой.
+// center и height указаны в кадрах.
+
 export const stops = [
   {
     id: "mirror",
@@ -20,9 +20,9 @@ export const stops = [
   {
     id: "gate",
     progress: 2,
-    center: 0.746,
-    height: 0.412,
-    maxWidth: 0.48,
+    center: 0.605,
+    height: 0.51,
+    maxWidth: 0.736,
     action: "Посмотреть карту",
   },
   {
@@ -41,7 +41,7 @@ export const stops = [
     maxWidth: 0.735,
     action: "Выбрать напитки",
   },
-  { id: "ceremony", progress: 5, center: 0.568, height: 0.468, maxWidth: 1, action: "" },
+  { id: "ceremony", progress: 5, center: 0.559, height: 0.465, maxWidth: 0.82, action: "" },
   {
     id: "salad",
     progress: 6,

@@ -1,12 +1,24 @@
 import { useEffect, useState } from "react";
 
-import { loadGuestFrames, type GuestFrame, type GuestLook } from "entities/guest";
+import { loadFarewell, loadGuestFrames, type GuestFrame, type GuestLook } from "entities/guest";
 
 import { createScene, type Scene } from "../scene";
 
-export const useArtwork = (look: GuestLook | null) => {
+type Guest = {
+  look: GuestLook;
+  frames: GuestFrame[];
+};
+
+type Farewell = {
+  look: GuestLook;
+  letter: GuestFrame;
+  wave: GuestFrame;
+};
+
+export const useArtwork = (look: GuestLook | null, nearMailbox: boolean) => {
   const [scene, setScene] = useState<Scene>();
-  const [guest, setGuest] = useState<GuestFrame[]>();
+  const [guest, setGuest] = useState<Guest>();
+  const [farewell, setFarewell] = useState<Farewell>();
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
 
@@ -33,7 +45,7 @@ export const useArtwork = (look: GuestLook | null) => {
 
     loadGuestFrames(look).then(
       frames => {
-        if (!disposed) setGuest(frames);
+        if (!disposed) setGuest({ look, frames });
       },
       () => {
         if (!disposed) setFailed(true);
@@ -45,6 +57,24 @@ export const useArtwork = (look: GuestLook | null) => {
     };
   }, [look, attempt]);
 
+  useEffect(() => {
+    if (!look || !nearMailbox || farewell?.look === look) return undefined;
+    let disposed = false;
+
+    Promise.all([loadFarewell(look, false), loadFarewell(look, true)]).then(
+      ([letter, wave]) => {
+        if (!disposed) setFarewell({ look, letter, wave });
+      },
+      () => {
+        if (!disposed) setFailed(true);
+      },
+    );
+
+    return () => {
+      disposed = true;
+    };
+  }, [look, nearMailbox, farewell, attempt]);
+
   const retry = () => {
     setFailed(false);
     setScene(undefined);
@@ -53,7 +83,8 @@ export const useArtwork = (look: GuestLook | null) => {
 
   return {
     scene,
-    guest: guest ?? null,
+    guest: guest?.frames ?? null,
+    farewell: farewell?.look === look ? farewell : null,
     failed,
     setFailed,
     retry,

@@ -1,0 +1,42 @@
+@use "shared/styles/colors";
+
+.date {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  canvas {
+    position: absolute;
+  }
+}
+
+.print {
+  position: absolute;
+  left: var(--date-x);
+  top: var(--date-y);
+  display: grid;
+  justify-items: center;
+  line-height: 1;
+  white-space: nowrap;
+  transform: translate(-50%, -50%) skewX(-5deg);
+  color: colors.$ink;
+
+  strong {
+    color: #a03c2e;
+    font-weight: 500;
+  }
+
+  span {
+    font-size: 0.32em;
+    font-weight: 600;
+    margin-top: 0.16em;
+  }
+
+  small {
+    color: colors.$accent;
+    font-size: 0.21em;
+    font-weight: 600;
+    margin-top: 0.2em;
+  }
+}

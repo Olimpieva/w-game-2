@@ -5,7 +5,8 @@ import type { GuestLook } from "entities/guest";
 import { stops } from "entities/stage";
 import { Button, Icon } from "shared/ui";
 
-import { Lanterns } from "./components";
+import { saveDate } from "./calendar";
+import { CalendarDate, Lanterns } from "./components";
 import { useGameLoop } from "./hooks/useGameLoop";
 import { getHeading } from "./Promenade.utils";
 
@@ -16,30 +17,31 @@ type Props = {
   name: string;
   look: GuestLook | null;
   paused: boolean;
+  submitted?: boolean;
   onAction: (id: "mirror" | "silk") => void;
 };
 
-export const Promenade = ({ wedding, look, name, paused, onAction }: Props) => {
-  const { canvasRef, controlsRef, titleRef, waypoint, bind, failed, retry, loading } = useGameLoop({
-    paused,
-    look,
-  });
+export const Promenade = ({ wedding, look, name, paused, submitted = false, onAction }: Props) => {
+  const { canvasRef, controlsRef, titleRef, calendarRef, waypoint, bind, failed, retry, loading } =
+    useGameLoop({ paused, look, submitted });
   const { id, action } = stops[waypoint.index];
   const { title, subtitle } = getHeading(id, wedding, look ? name : "");
   const editor = id === "mirror" || id === "silk" ? id : null;
-  const available = waypoint.active !== null && !!editor && !loading && !failed;
+  const available = waypoint.active !== null && (id === "date" || !!editor) && !loading && !failed;
   const disabled = loading || failed || !look;
   const editing = (id === "mirror" && !!look) || (id === "silk" && !!look?.color);
   let caption: string = action;
   if (editing) caption = id === "mirror" ? "Изменить персонажа" : "Сменить наряд";
 
   const activate = () => {
-    if (editor) onAction(editor);
+    if (id === "date") saveDate(wedding);
+    else if (editor) onAction(editor);
   };
 
   return (
     <section className={css.scene} aria-label="Прогулка по набережной">
       <canvas ref={canvasRef} className={css.canvas} aria-hidden />
+      <CalendarDate date={wedding.date} ref={calendarRef} />
       <div className={css.header} ref={titleRef}>
         <Lanterns progress={waypoint.progress} />
         <div className={css.heading} aria-live="polite">
@@ -75,7 +77,7 @@ export const Promenade = ({ wedding, look, name, paused, onAction }: Props) => {
           }}
           onClick={activate}
         >
-          {caption}
+          {available && caption}
         </Button>
         <Button compact variant="paper" disabled={disabled || waypoint.atStart} {...bind(-1)}>
           <Icon name="arrowLeft" size={24} /> Назад

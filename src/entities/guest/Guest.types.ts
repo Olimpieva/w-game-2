@@ -24,6 +24,7 @@ export type Layer = {
 export type Body = Layer & {
   cut?: number;
   trim?: number[];
+  arm?: number;
 };
 
 export type Head = Layer & {

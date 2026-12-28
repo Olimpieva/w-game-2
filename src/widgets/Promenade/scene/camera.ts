@@ -6,7 +6,7 @@ export type Camera = ReturnType<typeof measureStage>;
 const baseOffset = 0.049;
 const tallest = Math.max(...stops.map(stop => stop.height));
 const arch = stops[layout.ceremonyIndex];
-const archAspect = sprites.arch.rect[2] / sprites.arch.rect[3];
+const archAspect = sprites.chimes.rect[2] / sprites.chimes.rect[3];
 
 // Кнопки и заголовок измеряются в CSS-пикселях. Координаты рисунков — в пикселях холста.
 export const measureStage = (
@@ -25,9 +25,10 @@ export const measureStage = (
   // На широком экране раскрываем больше пейзажа, сохраняя героев рядом с центром.
   const stageWidth = Math.min(width, height * 0.62);
   // Арка и молодожёны стоят у перил в глубине сцены, позади линии лавок.
-  const archBase = ground + unit * 0.064;
+  const archBase = ground + unit * 0.079;
   const archWidth = stageWidth * Math.min(arch.maxWidth, 2 * (1 - arch.center));
-  const archUnit = Math.min(unit * 0.875, archWidth / (arch.height * archAspect));
+  const archSpace = Math.max(0, archBase - titleBottom * ratio - height * 0.014);
+  const archUnit = Math.min(unit, archWidth / (arch.height * archAspect), archSpace / arch.height);
   const depth = floorScale({ height, ground }, base);
   const interval = Math.max(
     stageWidth * layout.stageSpacing,
@@ -37,6 +38,8 @@ export const measureStage = (
   return {
     width,
     height,
+    // У почтового ящика строка подзаголовка свободна для салюта.
+    skyTop: (titleBottom - 24) * ratio,
     stageWidth,
     interval,
     ratio,
@@ -88,12 +91,15 @@ export const getBankView = (
 ) => {
   const { width, bankHeight, archBase, archUnit } = camera;
   const { ceremonyIndex } = layout;
-  const targetY = archBase - archUnit * arch.height * 0.785;
+  // Солнце в просвете между левым и средним фонарями, над головами пары.
+  const archHeight = archUnit * arch.height;
+  const targetX = getStandX(camera, ceremonyIndex, ceremonyIndex) - archHeight * archAspect * 0.092;
+  const targetY = archBase - archHeight * 0.69;
   // Масштаб и высота горизонта постоянны на всём маршруте, включая закат.
   const scale = Math.max(bankHeight / bank.height, targetY / sun.y, width / (bank.height * 4));
   const span = width / scale;
   const y = Math.max(0, Math.min(bank.height - bankHeight / scale, sun.y - targetY / scale));
-  const sunset = sun.x - getStandX(camera, ceremonyIndex, ceremonyIndex) / scale;
+  const sunset = sun.x - targetX / scale;
   // На телефоне видны мост в начале и ночные дома в конце центрального листа.
   // В широком кадре раскрываем соседние участки и оставляем солнце за краем.
   const morning = Math.min(0, bank.width * 0.1 - span / 2, bank.width * 0.44 - span);

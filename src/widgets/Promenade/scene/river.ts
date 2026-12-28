@@ -5,10 +5,10 @@ import type { Images } from "./images";
 import { createPetals } from "./petals";
 import { createQuay } from "./quay";
 
-// По два пикселя по краям закрывают границы листов при дробном смещении камеры.
+// По два пикселя по краям
 const bleed = 2;
 
-// Смешиваем только края двух рисунков. Полную панораму шириной > 6000 px не копируем.
+// Смешиваем края двух рисунков
 const makeSeam = (left: HTMLImageElement, right: HTMLImageElement, width: number) => {
   const canvas = document.createElement("canvas");
   canvas.width = width + bleed * 2;
@@ -86,7 +86,7 @@ export const createRiver = (ctx: CanvasRenderingContext2D, camera: Camera, image
     drawPetals(position);
     drawBranches(ctx, camera, canopy, progress);
 
-    // Тонируем только ближний план. Рисуем непрозрачный пейзаж под ним без второго холста.
+    // Тонируем ближний план
     ctx.save();
     ctx.globalCompositeOperation = "source-atop";
     ctx.fillStyle = `rgba(228,117,43,${amber * 0.2})`;

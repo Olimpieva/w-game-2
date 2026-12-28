@@ -12,14 +12,15 @@ export const getHeading = (
   const meal = { title: banquet.label, subtitle: `Начало в ${banquet.time}` };
 
   const headings: Record<StopId, Heading> = {
-    mirror: { title: "Зеркальная лавка", subtitle: name },
+    mirror: { title: "Добро пожаловать!", subtitle: name },
     date: {
       title: new Date(date).toLocaleDateString("ru-RU", {
+        timeZone: "UTC",
         day: "numeric",
         month: "long",
         year: "numeric",
       }),
-      subtitle: new Date(date).toLocaleDateString("ru-RU", { weekday: "long" }),
+      subtitle: new Date(date).toLocaleDateString("ru-RU", { weekday: "long", timeZone: "UTC" }),
     },
     gate: { title: venue.name, subtitle: venue.address },
     silk: { title: "Дресс-код", subtitle: "Вечерний и деловой стиль" },
@@ -27,9 +28,9 @@ export const getHeading = (
     ceremony: { title: ceremony.label, subtitle: `Говорим «да» в ${ceremony.time}` },
     salad: meal,
     "main-course": meal,
-    cake: { title: "Свадебный торт", subtitle: `Первый кусочек - в ${cake.time}` },
+    cake: { title: "Свадебный торт", subtitle: `Первый кусочек в ${cake.time}` },
     transfer: { title: "Финал", subtitle: `Завершение вечера в ${transferTime}` },
-    letter: { title: "Письмо для пары" },
+    letter: { title: "До скорых встреч!" },
   };
 
   return headings[stop];

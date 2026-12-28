@@ -1,7 +1,23 @@
 {
   "sprites": {
     "mirror": { "file": "mirror.png", "rect": [22, 42, 1000, 1376] },
+    "portal": { "file": "river-portal.webp", "rect": [6, 20, 1008, 1509] },
+    "interior": { "file": "restaurant-interior.webp", "rect": [0, 0, 496, 992] },
+    "cloud": { "file": "river-cloud.webp", "rect": [0, 0, 384, 256] },
+    "mist": { "file": "river-cloud.webp", "rect": [0, 256, 384, 256] },
     "silk-closed": { "file": "silk-tall.png", "rect": [143, 0, 648, 887] },
-    "silk-open": { "file": "silk-tall.png", "rect": [972, 0, 648, 887] }
+    "silk-open": { "file": "silk-tall.png", "rect": [972, 0, 648, 887] },
+    "drinks-closed": { "file": "drinks.png", "rect": [84, 0, 724, 887] },
+    "drinks-open": { "file": "drinks.png", "rect": [949, 0, 724, 887] },
+    "salad-closed": { "file": "salad.png", "rect": [110, 16, 718, 858] },
+    "salad-open": { "file": "salad.png", "rect": [949, 16, 718, 858] },
+    "main-course-closed": { "file": "main-course.png", "rect": [50, 16, 826, 863] },
+    "main-course-open": { "file": "main-course.png", "rect": [920, 16, 826, 863] },
+    "cake-closed": { "file": "cake.png", "rect": [127, 25, 697, 849] },
+    "cake-open": { "file": "cake.png", "rect": [958, 26, 697, 849] },
+    "bus-stop": { "file": "transfer.png", "rect": [61, 48, 793, 784] },
+    "bus": { "file": "coach-owl.png", "rect": [35, 44, 1418, 978] },
+    "stork-idle": { "file": "stork.webp", "rect": [0, 0, 470, 842] },
+    "stork-map": { "file": "stork.webp", "rect": [590, 0, 470, 842] }
   }
 }
