@@ -37,6 +37,7 @@ export const useGameLoop = ({ paused, look, submitted }: Options) => {
   const controlsRef = useRef<HTMLDivElement>(null);
   const calendarRef = useRef<HTMLTimeElement>(null);
   const frameRef = useRef({ ...initialFrame, greeted: walkStart as number | null });
+  const resumeRef = useRef<(() => void) | null>(null);
 
   const [waypoint, setWaypoint] = useState(() => getWaypoint(walkStart));
   const { scene, guest, farewell, failed, setFailed, loading, retry } = useArtwork(
@@ -44,7 +45,9 @@ export const useGameLoop = ({ paused, look, submitted }: Options) => {
     waypoint.index >= walkEnd - 1,
   );
   const goodbye = (submitted ? farewell?.wave : farewell?.letter) ?? null;
-  const { bind, inputRef } = useMovement(paused || !guest || loading || failed);
+  const { bind, inputRef } = useMovement(paused || !guest || loading || failed, () =>
+    resumeRef.current?.(),
+  );
 
   useLayoutEffect(() => {
     const canvas = canvasRef.current;
@@ -58,7 +61,7 @@ export const useGameLoop = ({ paused, look, submitted }: Options) => {
     const ready = new Set<number>();
     const pending = new Set<number>();
     let disposed = false;
-    let animation = 0;
+    let animation: number | null = null;
     let last = performance.now();
 
     const draw = () => scene.draw({ ...frame, guest, goodbye });
@@ -97,9 +100,10 @@ export const useGameLoop = ({ paused, look, submitted }: Options) => {
     };
 
     const tick = (now: number) => {
-      const time = Math.max(0, Math.min(0.05, (now - last) / 1000));
+      animation = null;
+      const elapsed = Math.max(0, (now - last) / 1000);
+      const time = Math.min(0.05, elapsed);
       last = now;
-      animation = requestAnimationFrame(tick);
       const input = inputRef.current;
       const celebrating = frame.ceremonyTime > 0 && frame.ceremonyTime < ceremonyDuration;
       const launching = frame.fireworks !== undefined && frame.fireworks < fireworksDuration;
@@ -113,6 +117,7 @@ export const useGameLoop = ({ paused, look, submitted }: Options) => {
       )
         return;
 
+      animation = requestAnimationFrame(tick);
       frame.direction = 0;
       if (input && time > 0) {
         const to =
@@ -175,7 +180,7 @@ export const useGameLoop = ({ paused, look, submitted }: Options) => {
       } else {
         frame.fireworks = frame.reducedMotion
           ? fireworksDuration
-          : Math.min(fireworksDuration, (frame.fireworks ?? 0) + time);
+          : Math.min(fireworksDuration, (frame.fireworks ?? 0) + elapsed);
       }
 
       const change = frame.reducedMotion ? 1 : time / 0.25;
@@ -196,12 +201,21 @@ export const useGameLoop = ({ paused, look, submitted }: Options) => {
     prepare(after);
     prepare(frame.facing === 1 ? after + 1 : before - 1);
 
-    if (!paused) animation = requestAnimationFrame(tick);
+    // В покое кадры не нужны. Следующее нажатие запускает цикл с новым отсчетом времени.
+    if (!paused) {
+      resumeRef.current = () => {
+        if (animation !== null) return;
+        last = performance.now();
+        animation = requestAnimationFrame(tick);
+      };
+      resumeRef.current();
+    }
     return () => {
       disposed = true;
       observer.disconnect();
       motion.removeEventListener("change", resize);
-      cancelAnimationFrame(animation);
+      resumeRef.current = null;
+      if (animation !== null) cancelAnimationFrame(animation);
       frame.direction = 0;
     };
   }, [scene, paused, failed, setFailed, inputRef, guest, goodbye]);

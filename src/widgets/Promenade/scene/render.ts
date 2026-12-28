@@ -1,6 +1,6 @@
 import { drawActors, type SceneFrame } from "./actors";
 import { measureStage, type Camera } from "./camera";
-import { drawFireworks } from "./fireworks";
+import { captureSky, createFireworks } from "./fireworks";
 import { loadImages } from "./images";
 import { createRiver } from "./river";
 import { drawStops } from "./stops";
@@ -62,6 +62,8 @@ export const createScene = async () => {
     if (!ctx) throw new Error("Не удалось открыть холст набережной");
 
     const drawRiver = createRiver(ctx, camera, images);
+    const drawFireworks = createFireworks(ctx, camera);
+    let still: { frame: SceneFrame; restore: () => void } | undefined;
     const foreground = prepareForeground(calendar, camera);
     const shade = ctx.createLinearGradient(0, 0, 0, height * 0.36);
     shade.addColorStop(0, "#0b1c2be0");
@@ -71,16 +73,34 @@ export const createScene = async () => {
     dimensions = next;
 
     render = frame => {
-      const night = drawRiver(frame.position);
-      if (frame.fireworks !== undefined) {
-        drawFireworks(ctx, camera, frame.fireworks, frame.reducedMotion);
+      const { fireworks, reducedMotion } = frame;
+      // Пока гость стоит у ящика, меняется только небо. При движении снова рисуем весь кадр.
+      if (
+        fireworks !== undefined &&
+        !frame.direction &&
+        still &&
+        still.frame.position === frame.position &&
+        still.frame.guest === frame.guest &&
+        still.frame.goodbye === frame.goodbye
+      ) {
+        still.restore();
+        drawFireworks(fireworks, reducedMotion);
+        return;
       }
+      still = undefined;
+      const night = drawRiver(frame.position);
       drawStops(ctx, camera, images, frame, calendar);
       drawActors(!calendar.hidden && foreground ? foreground() : ctx, camera, images, frame);
       ctx.globalAlpha = 0.76 - night * 0.68;
       ctx.fillStyle = shade;
       ctx.fillRect(0, 0, width, height * 0.36);
       ctx.globalAlpha = 1;
+      if (fireworks !== undefined) {
+        if (!frame.direction && frame.light === 1) {
+          still = { frame, restore: captureSky(ctx, camera) };
+        }
+        drawFireworks(fireworks, reducedMotion);
+      }
     };
   };
 

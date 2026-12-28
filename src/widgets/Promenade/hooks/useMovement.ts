@@ -16,7 +16,7 @@ type Input = {
   remaining: number;
 };
 
-export const useMovement = (paused: boolean) => {
+export const useMovement = (paused: boolean, onStart: () => void) => {
   const inputRef = useRef<Input | null>(null);
 
   const reset = () => {
@@ -27,6 +27,7 @@ export const useMovement = (paused: boolean) => {
     if (paused || inputRef.current?.source != null) return;
 
     inputRef.current = { direction, source, remaining: stepDistance };
+    onStart();
   };
 
   const release = (source: string | number) => {
