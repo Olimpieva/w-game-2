@@ -1,0 +1,14 @@
+**/node_modules
+**/build
+**/preview
+**/coverage
+**/generated
+package-lock.json
+src/assets
+
+references
+AGENTS.md
+ASSETS.md
+CONCEPT.md
+DESIGN.md
+SCENARIO.md
