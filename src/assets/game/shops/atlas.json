@@ -1,0 +1,7 @@
+{
+  "sprites": {
+    "mirror": { "file": "mirror.png", "rect": [22, 42, 1000, 1376] },
+    "silk-closed": { "file": "silk-tall.png", "rect": [143, 0, 648, 887] },
+    "silk-open": { "file": "silk-tall.png", "rect": [972, 0, 648, 887] }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "sprites": {
+    "woman-light-brunette": { "file": "mirror-woman.png", "rect": [22, 3, 358, 444] },
+    "woman-light-blonde": { "file": "mirror-woman.png", "rect": [380, 3, 358, 444] },
+    "woman-light-mahogany": { "file": "mirror-woman.png", "rect": [762, 3, 358, 444] },
+    "woman-tan-brunette": { "file": "mirror-woman.png", "rect": [22, 471, 358, 444] },
+    "woman-tan-blonde": { "file": "mirror-woman.png", "rect": [380, 471, 358, 444] },
+    "woman-tan-mahogany": { "file": "mirror-woman.png", "rect": [762, 471, 358, 444] },
+    "woman-dark-brunette": { "file": "mirror-woman.png", "rect": [22, 939, 358, 444] },
+    "woman-dark-blonde": { "file": "mirror-woman.png", "rect": [380, 939, 358, 444] },
+    "woman-dark-mahogany": { "file": "mirror-woman.png", "rect": [762, 939, 358, 444] },
+    "man-light-brunette": { "file": "mirror-man.png", "rect": [12, 8, 358, 444] },
+    "man-light-blonde": { "file": "mirror-man.png", "rect": [381, 8, 358, 444] },
+    "man-light-mahogany": { "file": "mirror-man.png", "rect": [751, 8, 358, 444] },
+    "man-tan-brunette": { "file": "mirror-man.png", "rect": [12, 476, 358, 444] },
+    "man-tan-blonde": { "file": "mirror-man.png", "rect": [381, 476, 358, 444] },
+    "man-tan-mahogany": { "file": "mirror-man.png", "rect": [751, 476, 358, 444] },
+    "man-dark-brunette": { "file": "mirror-man.png", "rect": [12, 944, 358, 444] },
+    "man-dark-blonde": { "file": "mirror-man.png", "rect": [381, 944, 358, 444] },
+    "man-dark-mahogany": { "file": "mirror-man.png", "rect": [751, 944, 358, 444] }
+  }
+}

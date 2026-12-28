@@ -1,7 +1,37 @@
-import { Promenade } from "widgets";
+import { useState } from "react";
 
-export const MainPage = () => (
-  <main>
-    <Promenade />
-  </main>
-);
+import type { GuestLook } from "entities/guest";
+import { GuestEditor, Promenade } from "widgets";
+
+type Editor = "mirror" | "silk";
+
+export const MainPage = () => {
+  const [name, setName] = useState("");
+  const [look, setLook] = useState<GuestLook | null>(null);
+  const [editor, setEditor] = useState<Editor | null>(null);
+
+  const closeEditor = () => {
+    setEditor(null);
+  };
+
+  const saveEditor = (value: GuestLook, guestName: string) => {
+    setLook(value);
+    setName(guestName);
+    closeEditor();
+  };
+
+  return (
+    <main>
+      <Promenade look={look} name={name} paused={!!editor} onAction={setEditor} />
+      {editor && (
+        <GuestEditor
+          mode={editor}
+          name={name}
+          look={look}
+          onSave={saveEditor}
+          onClose={closeEditor}
+        />
+      )}
+    </main>
+  );
+};

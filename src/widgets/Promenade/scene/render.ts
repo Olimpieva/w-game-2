@@ -1,12 +1,14 @@
+import { drawActors, type SceneFrame } from "./actors";
 import { measureStage } from "./camera";
 import { loadImages } from "./images";
 import { createRiver } from "./river";
+import { drawStops } from "./stops";
 
 export type Scene = Awaited<ReturnType<typeof createScene>>;
 
 export const createScene = async () => {
   const images = await loadImages();
-  let render: ((position: number) => void) | undefined;
+  let render: ((frame: SceneFrame) => void) | undefined;
 
   const resize = (canvas: HTMLCanvasElement, actionTop: number, titleBottom: number) => {
     const { clientWidth, clientHeight } = canvas;
@@ -29,8 +31,10 @@ export const createScene = async () => {
     shade.addColorStop(0.58, "#0d21388a");
     shade.addColorStop(1, "#0b1c2b00");
 
-    render = position => {
-      const night = drawRiver(position);
+    render = frame => {
+      const night = drawRiver(frame.position);
+      drawStops(ctx, camera, images, frame.position);
+      drawActors(ctx, camera, frame);
       ctx.globalAlpha = 0.76 - night * 0.68;
       ctx.fillStyle = shade;
       ctx.fillRect(0, 0, width, height * 0.36);
@@ -38,5 +42,5 @@ export const createScene = async () => {
     };
   };
 
-  return { resize, draw: (position: number) => render?.(position) };
+  return { resize, draw: (frame: SceneFrame) => render?.(frame) };
 };

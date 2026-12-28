@@ -1,0 +1,11 @@
+{
+  "woman-side-brunette": { "file": "heads-woman.png", "rect": [22, 94, 286, 270], "neck": [180, 218, 69], "height": 232 },
+  "woman-side-blonde": { "file": "heads-woman.png", "rect": [340, 58, 314, 430], "neck": [198, 222, 70], "height": 236 },
+  "woman-side-mahogany": { "file": "heads-woman.png", "rect": [688, 54, 320, 288], "neck": [200, 251, 66], "height": 222 },
+  "woman-front-brunette": { "file": "heads-woman.png", "rect": [22, 536, 288, 276], "neck": [165, 226, 77], "height": 240 },
+  "woman-front-blonde": { "file": "heads-woman.png", "rect": [336, 504, 338, 456], "neck": [192, 234, 79], "height": 248 },
+  "woman-front-mahogany": { "file": "heads-woman.png", "rect": [696, 504, 308, 294], "neck": [191, 254, 76], "height": 236 },
+  "woman-back-brunette": { "file": "heads-woman.png", "rect": [30, 1014, 272, 288], "neck": [136, 230, 67], "height": 245 },
+  "woman-back-blonde": { "file": "heads-woman.png", "rect": [344, 980, 330, 512], "neck": [164, 234, 68], "height": 248 },
+  "woman-back-mahogany": { "file": "heads-woman.png", "rect": [728, 976, 256, 316], "neck": [129, 281, 67], "height": 244 }
+}

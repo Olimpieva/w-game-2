@@ -1,0 +1,7 @@
+{
+  "woman-qipao-brown-idle": { "file": "brown-walk.png", "rect": [30, 20, 382, 712], "neck": [183, 105, 32], "height": 112 },
+  "woman-qipao-brown-walk-1": { "file": "brown-walk.png", "rect": [423, 20, 382, 712], "neck": [181, 105, 31], "height": 112 },
+  "woman-qipao-brown-walk-2": { "file": "brown-walk.png", "rect": [847, 20, 382, 712], "neck": [175, 105, 31], "height": 112 },
+  "woman-qipao-brown-walk-3": { "file": "brown-walk.png", "rect": [1272, 20, 382, 712], "neck": [174, 105, 32], "height": 112 },
+  "woman-qipao-brown-walk-4": { "file": "brown-walk.png", "rect": [1702, 20, 382, 712], "neck": [186, 106, 31], "height": 112 }
+}

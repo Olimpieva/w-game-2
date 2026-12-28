@@ -1,0 +1,22 @@
+{
+  "woman-mirror-idle": { "neck": [140, 122, 36], "height": 108, "cut": 136 },
+  "woman-mirror-walk-1": { "neck": [217, 122, 36], "height": 108, "cut": 136 },
+  "woman-mirror-walk-2": { "neck": [188, 122, 36], "height": 108, "cut": 136 },
+  "woman-mirror-walk-3": { "neck": [225, 122, 36], "height": 108, "cut": 136 },
+  "woman-mirror-walk-4": { "neck": [180, 122, 36], "height": 108, "cut": 136 },
+  "woman-qipao-idle": { "neck": [191, 112, 36], "height": 106, "cut": 125 },
+  "woman-qipao-walk-1": { "neck": [193, 112, 36], "height": 106, "cut": 125 },
+  "woman-qipao-walk-2": { "neck": [192, 112, 36], "height": 106, "cut": 125 },
+  "woman-qipao-walk-3": { "neck": [190, 112, 36], "height": 106, "cut": 125 },
+  "woman-qipao-walk-4": { "neck": [191, 113, 36], "height": 106, "cut": 126 },
+  "woman-qipao-sage-idle": { "neck": [192, 111, 32], "height": 115, "cut": 127, "trim": [177, 211, 134] },
+  "woman-qipao-sage-walk-1": { "neck": [188, 111, 32], "height": 115, "cut": 127, "trim": [173, 208, 135] },
+  "woman-qipao-sage-walk-2": { "neck": [194, 112, 32], "height": 115, "cut": 127, "trim": [179, 212, 135] },
+  "woman-qipao-sage-walk-3": { "neck": [194, 112, 32], "height": 115, "cut": 127, "trim": [178, 212, 136] },
+  "woman-qipao-sage-walk-4": { "neck": [194, 112, 32], "height": 115, "cut": 128, "trim": [178, 212, 137] },
+  "woman-qipao-terracotta-idle": { "neck": [190, 120, 36], "height": 106, "cut": 133 },
+  "woman-qipao-terracotta-walk-1": { "neck": [190, 120, 36], "height": 106, "cut": 133 },
+  "woman-qipao-terracotta-walk-2": { "neck": [190, 120, 36], "height": 106, "cut": 133 },
+  "woman-qipao-terracotta-walk-3": { "neck": [189, 121, 36], "height": 106, "cut": 134 },
+  "woman-qipao-terracotta-walk-4": { "neck": [192, 121, 36], "height": 106, "cut": 134 }
+}

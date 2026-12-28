@@ -1,0 +1,18 @@
+{
+  "sprites": {
+    "qipao-teal": { "file": "wardrobe.png", "rect": [33, 20, 272, 580] },
+    "qipao-brown": { "file": "wardrobe.png", "rect": [336, 20, 272, 580] },
+    "qipao-sage": { "file": "wardrobe.png", "rect": [648, 20, 272, 580] },
+    "qipao-terracotta": { "file": "wardrobe.png", "rect": [967, 20, 272, 580] },
+    "suit-teal": { "file": "wardrobe.png", "rect": [21, 613, 272, 620] },
+    "suit-brown": { "file": "wardrobe.png", "rect": [334, 613, 272, 620] },
+    "suit-sage": { "file": "wardrobe.png", "rect": [648, 613, 272, 620] },
+    "suit-terracotta": { "file": "wardrobe.png", "rect": [963, 613, 272, 620] },
+    "woman-skin-light": { "file": "woman.png", "rect": [54, 6, 440, 488] },
+    "woman-skin-tan": { "file": "woman.png", "rect": [554, 6, 440, 488] },
+    "woman-skin-dark": { "file": "woman.png", "rect": [1055, 6, 440, 488] },
+    "man-skin-light": { "file": "man.png", "rect": [36, 6, 440, 488] },
+    "man-skin-tan": { "file": "man.png", "rect": [532, 6, 440, 488] },
+    "man-skin-dark": { "file": "man.png", "rect": [1049, 6, 440, 488] }
+  }
+}
