@@ -1,20 +1,7 @@
-@use "shared/styles/colors";
 @use "shared/styles/layout";
-@use "shared/styles/typography";
 
 .form {
   font-weight: 700;
-
-  input {
-    min-height: layout.$touchSize;
-    min-width: 0;
-    border: 1px solid colors.$edge;
-    border-radius: 12px;
-    background-color: rgba(colors.$ivory, 0.6);
-    padding: layout.$sm layout.$md;
-    font-size: typography.$fontSizeBody;
-    font-weight: 500;
-  }
 }
 
 .models,

@@ -1,9 +1,9 @@
 import { RadioGroup } from "@base-ui/react/radio-group";
 import cn from "classnames";
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
 
 import { DEFAULT_GUEST, type GuestLook } from "entities/guest";
-import { Button, Choice, Illustration, Modal } from "shared/ui";
+import { Button, Choice, Illustration, Modal, NameField } from "shared/ui";
 
 import { hairstyles, models, tones } from "./Mirror.config";
 
@@ -19,7 +19,9 @@ type Props = {
 export const Mirror = ({ name, look, onSave, onClose }: Props) => {
   const initial = look ?? DEFAULT_GUEST;
   const formId = useId();
+  const nameRef = useRef<HTMLInputElement>(null);
   const [guestName, setGuestName] = useState(name);
+  const [triedToSave, setTriedToSave] = useState(false);
   const [model, setModel] = useState(initial.model);
   const [tone, setTone] = useState(initial.tone);
   const [hair, setHair] = useState<Record<GuestLook["model"], GuestLook["hair"]>>({
@@ -29,6 +31,7 @@ export const Mirror = ({ name, look, onSave, onClose }: Props) => {
   });
 
   const trimmed = guestName.trim();
+  const showNameError = triedToSave && !trimmed;
 
   return (
     <Modal
@@ -36,7 +39,7 @@ export const Mirror = ({ name, look, onSave, onClose }: Props) => {
       onClose={onClose}
       title={look ? "Изменить персонажа" : "Выбрать персонажа"}
       actions={
-        <Button type="submit" form={formId} disabled={!trimmed}>
+        <Button type="submit" form={formId}>
           Готово
         </Button>
       }
@@ -44,23 +47,24 @@ export const Mirror = ({ name, look, onSave, onClose }: Props) => {
       <form
         className={cn("stack gap-12", css.form)}
         id={formId}
+        noValidate
         onSubmit={event => {
           event.preventDefault();
-          if (trimmed) onSave({ model, tone, hair: hair[model], color: initial.color }, trimmed);
+          if (!trimmed) {
+            setTriedToSave(true);
+            nameRef.current?.focus();
+            return;
+          }
+          onSave({ model, tone, hair: hair[model], color: initial.color }, trimmed);
         }}
       >
-        <label className="stack gap-8">
-          Как вас зовут?
-          <input
-            required
-            name="name"
-            autoComplete="given-name"
-            placeholder="Ваше имя, фамилия и отчество"
-            maxLength={64}
-            value={guestName}
-            onChange={event => setGuestName(event.target.value)}
-          />
-        </label>
+        <NameField
+          ref={nameRef}
+          value={guestName}
+          onChange={setGuestName}
+          invalid={showNameError}
+          autoComplete="given-name"
+        />
 
         <RadioGroup aria-label="Пол" className={css.models} value={model} onValueChange={setModel}>
           {models.map(({ id, label }) => (

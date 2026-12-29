@@ -141,7 +141,7 @@ export const Invitation = ({ wedding, invitation, fromCover, outfit, onOutfitCha
           />
         );
         actions = (
-          <Button key={step} type="submit" form={formId} disabled={!invitation.name || !attendance}>
+          <Button key={step} type="submit" form={formId}>
             Далее
           </Button>
         );

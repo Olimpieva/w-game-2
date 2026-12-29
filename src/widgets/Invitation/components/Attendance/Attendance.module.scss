@@ -1,25 +1,39 @@
-@use "shared/styles/layout";
 @use "shared/styles/colors";
+@use "shared/styles/layout";
 @use "shared/styles/typography";
 
-.field {
+.form label,
+.question {
   font-size: typography.$fontSizeHeading;
   font-weight: 700;
+}
 
-  input {
-    width: 100%;
-    border: 1px solid colors.$edge;
-    border-radius: 12px;
-    min-height: layout.$touchSize;
-    font-size: typography.$fontSizeBody;
-    font-weight: 500;
-    padding: layout.$sm layout.$md;
-    background-color: rgba(colors.$ivory, 0.6);
-  }
+.form [aria-invalid="true"] [role="radio"] {
+  border-color: colors.$error;
+  box-shadow: inset 0 0 0 1px colors.$error;
+}
+
+.error {
+  color: colors.$error;
 }
 
 .image {
   width: 52px;
   height: clamp(32px, 6dvh, 52px);
   flex: none;
+}
+
+@container (height < 420px) {
+  .form {
+    gap: layout.$sm;
+  }
+
+  .form > div,
+  .form [role="radiogroup"] {
+    gap: layout.$xs;
+  }
+
+  .image {
+    height: 24px;
+  }
 }
