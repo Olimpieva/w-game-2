@@ -3,6 +3,7 @@ import { stops } from "entities/stage";
 
 import type { Camera } from "./camera";
 import type { PortalBackdrop, Sprite } from "./images";
+import { drawContact } from "./shadows";
 import { drawShadow, drawSprite, spriteScale } from "./sprites";
 
 export const gateIndex = stops.findIndex(({ id }) => id === "gate");
@@ -121,11 +122,11 @@ export const drawPortal = (
   ctx.save();
   ctx.translate(x, bottom - height * scale * 0.032);
   ctx.transform(1, 0.078, 0, 1, 0, 0);
-  drawShadow(ctx, span * 0.035, -span * 0.017, span * 0.58, 0.137, 0.45);
-  drawShadow(ctx, 0, -span * 0.007, span * 0.53, 0.086, 0.76);
-  for (const offset of [-0.39, 0.38]) {
-    drawShadow(ctx, span * offset, -span * 0.006, span * 0.148, 0.235, 0.77);
-  }
+  ctx.globalCompositeOperation = "multiply";
+  drawShadow(ctx, span * 0.04, -span * 0.032, span * 0.6, 0.155, 0.36);
+  drawShadow(ctx, 0, 0, span * 0.53, 0.036, 0.62);
+  drawContact(ctx, -span * 0.38, 0, span * 0.15);
+  drawContact(ctx, span * 0.34, span * 0.008, span * 0.155);
   ctx.restore();
   drawSprite(ctx, portal, x, bottom, scale);
 
@@ -144,9 +145,11 @@ export const drawPortal = (
   const bird = reveal >= 0.45 ? { image: stork.image, rect: sprites["stork-map"].rect } : stork;
   const size = spriteScale(bird, unit * 0.3, stageWidth * 0.36);
   const center = x - span * 0.161;
-  const feet = center + 94 * size;
   const ground = base + unit * 0.016;
-  drawShadow(ctx, feet + 34 * size, ground - 15 * size, 214 * size);
-  drawShadow(ctx, feet, ground - 10 * size, 122 * size, 0.14, 0.84);
+  ctx.save();
+  ctx.globalCompositeOperation = "multiply";
+  drawContact(ctx, center + 35 * size, ground - 13 * size, 70 * size);
+  drawContact(ctx, center + 118 * size, ground - 8 * size, 81 * size);
+  ctx.restore();
   drawSprite(ctx, bird, center, ground, size);
 };

@@ -78,8 +78,11 @@ export const drawActors = (
       poses.set(actor.canvas, poseImage);
     }
 
-    drawShadow(ctx, x + size * 0.035, feet - unit * 0.008, size * 0.27, 0.19, 0.45);
-    drawShadow(ctx, x, feet - unit * 0.006, size * (walking ? 0.25 : 0.145));
+    ctx.save();
+    ctx.globalCompositeOperation = "multiply";
+    drawShadow(ctx, x + size * 0.045, feet - unit * 0.009, size * 0.25, 0.18, 0.35);
+    drawShadow(ctx, x, feet - unit * 0.005, size * (walking ? 0.24 : 0.145), 0.13, 0.7);
+    ctx.restore();
     ctx.save();
     ctx.translate(x, feet);
     ctx.scale(facing * scale, scale);

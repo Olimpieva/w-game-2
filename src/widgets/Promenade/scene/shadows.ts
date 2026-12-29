@@ -7,46 +7,24 @@ type Foot = [x: number, inset: number, radius: number];
 
 const feet: Partial<Record<StopId | "coach", Foot[]>> = {
   mirror: [
-    [0.07, 0.02, 0.105],
-    [0.47, 0.012, 0.12],
-    [0.59, 0.035, 0.08],
-    [0.75, 0.021, 0.15],
-    [0.815, 0.012, 0.115],
+    [0.07, 0.018, 0.083],
+    [0.18, 0.052, 0.06],
+    [0.47, 0.01, 0.088],
+    [0.58, 0.034, 0.064],
+    [0.69, 0.019, 0.071],
+    [0.815, 0.01, 0.073],
   ],
-  silk: [
-    [0.22, 0.049, 0.26],
-    [0.61, 0.025, 0.39],
-    [0.826, 0.024, 0.16],
-  ],
-  drinks: [
-    [0.23, 0.04, 0.24],
-    [0.56, 0.019, 0.36],
-    [0.81, 0.014, 0.14],
-  ],
-  salad: [
-    [0.24, 0.045, 0.21],
-    [0.55, 0.026, 0.31],
-    [0.805, 0.023, 0.14],
-  ],
-  "main-course": [
-    [0.21, 0.06, 0.2],
-    [0.56, 0.025, 0.31],
-    [0.82, 0.024, 0.16],
-  ],
-  cake: [
-    [0.12, 0.044, 0.1],
-    [0.485, 0.023, 0.17],
-    [0.81, 0.078, 0.12],
-  ],
-  letter: [[0.5, 0.019, 0.66]],
+  letter: [[0.5, 0.008, 0.58]],
   transfer: [
-    [0.21, 0.031, 0.18],
-    [0.74, 0.024, 0.18],
+    [0.232, 0.029, 0.122],
+    [0.388, 0.049, 0.04],
+    [0.696, 0.026, 0.044],
+    [0.83, 0.018, 0.115],
   ],
   coach: [
-    [0.16, 0.106, 0.12],
-    [0.581, 0.014, 0.14],
-    [0.86, 0.056, 0.117],
+    [0.16, 0.103, 0.101],
+    [0.581, 0.007, 0.103],
+    [0.86, 0.05, 0.084],
   ],
 };
 
@@ -69,11 +47,14 @@ export const drawFootprint = (
   height: number,
 ) => {
   // Свет сверху слева. Мягкая тень уходит вправо, плотная остаётся под опорой.
-  const inset = id === "coach" ? 0.085 : 0.035;
-  const radius = id === "letter" ? width * 1.18 : width * 0.62;
-  drawShadow(ctx, x + height * 0.079, base - height * inset, radius, 0.24, 0.5);
+  ctx.save();
+  ctx.globalCompositeOperation = "multiply";
+  const inset = id === "coach" ? 0.098 : 0.054;
+  const radius = id === "letter" ? width * 1.06 : width * 0.61;
+  drawShadow(ctx, x + height * 0.071, base - height * inset, radius, 0.18, 0.31);
 
   for (const [center, offset, size] of feet[id] ?? []) {
-    drawShadow(ctx, x + (center - 0.5) * width, base - height * offset, size * width, 0.16, 0.8);
+    drawContact(ctx, x + (center - 0.5) * width, base - height * offset, size * width);
   }
+  ctx.restore();
 };

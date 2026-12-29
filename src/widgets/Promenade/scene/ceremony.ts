@@ -4,6 +4,7 @@ import { stops } from "entities/stage";
 import type { SceneFrame } from "./actors";
 import { getStandX, type Camera } from "./camera";
 import type { Sprite } from "./images";
+import { drawContact } from "./shadows";
 import { drawShadow, drawSprite, spriteScale } from "./sprites";
 
 const { ceremonyIndex, petalRects } = layout;
@@ -85,9 +86,14 @@ const drawCouple = (ctx: CanvasRenderingContext2D, couple: Sprite, time: number)
   const [left, top, w, h] = couple.rect;
   const rect = [left + (pose % 3) * w, top + Math.floor(pose / 3) * h, w, h];
 
-  drawShadow(ctx, 119, 379, 86);
-  drawShadow(ctx, 188, 384, 32, 0.17, 0.7);
-  drawSprite(ctx, { image: couple.image, rect }, 132.5, 387, 233 / h);
+  // Общая полутень и отдельные точки опоры под шлейфом и туфлями.
+  ctx.save();
+  ctx.globalCompositeOperation = "multiply";
+  drawShadow(ctx, 142, 376, 94, 0.16, 0.3);
+  drawContact(ctx, 120, 383, 62);
+  drawContact(ctx, 181, 384, 25);
+  ctx.restore();
+  drawSprite(ctx, { image: couple.image, rect }, 137, 387, 233 / h);
 };
 
 export const drawCeremony = (
@@ -113,10 +119,10 @@ export const drawCeremony = (
   ctx.scale(size / height, size / height);
   ctx.translate(-width / 2, -height);
   // Левая опора чуть глубже правой. Обе тени движутся вместе с настилом.
-  for (const [x, y, radius] of pillars) {
-    drawShadow(ctx, x + 13, y - 1, radius * 1.62, 0.26, 0.38);
-    drawShadow(ctx, x, y, radius, 0.215, 0.89);
-  }
+  ctx.save();
+  ctx.globalCompositeOperation = "multiply";
+  for (const [x, y, radius] of pillars) drawContact(ctx, x, y, radius);
+  ctx.restore();
   drawSprite(ctx, arch, width / 2, height, height / arch.rect[3]);
   drawLights(ctx, time);
   if (!reducedMotion) drawPetals(ctx, petals, time, false);
