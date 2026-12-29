@@ -64,8 +64,8 @@
     0 0 16px #132038;
 
   h1 {
-    margin-inline: -8px;
-    font: 400 #{typography.$fontSizeTitle}/ 1.125 typography.$sceneFont;
+    font-size: typography.$fontSizeTitle;
+    line-height: 1.125;
     white-space: nowrap;
 
     @media (width < 360px) {

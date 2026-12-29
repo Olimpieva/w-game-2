@@ -28,8 +28,9 @@ body {
 body {
   color: colors.$ink;
   background-color: colors.$night;
-  font: 500 #{typography.$fontSizeBody}/ 1.3 typography.$bodyFont;
+  font: 700 #{typography.$fontSizeBody}/ 1.3 typography.$bodyFont;
   font-variant-numeric: lining-nums;
+  font-synthesis: none;
   -webkit-tap-highlight-color: transparent;
   -webkit-text-size-adjust: 100%;
 }
