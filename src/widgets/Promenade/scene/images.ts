@@ -11,6 +11,8 @@ import { sprites as shops } from "assets/game/shops/atlas.json";
 import { stops, type StopId } from "entities/stage";
 import { loadImage } from "shared/lib";
 
+import { createTransition, eveningAt, gradeTexture, type Texture } from "./lighting";
+
 const paths = import.meta.glob<string>(
   [
     "/src/assets/game/shops/*.png",
@@ -38,40 +40,44 @@ const art: Record<StopId, [SpriteKey, SpriteKey?]> = {
   letter: ["postbox"],
 };
 
-export type Sprite = { image: HTMLImageElement; rect: number[] };
+export type Sprite = { image: Texture; rect: number[] };
 export type PortalBackdrop = { interior: Sprite; cloud: Sprite };
 export type LocationArt = { main: Sprite; extra?: Sprite; backdrop?: PortalBackdrop };
 export type Images = Awaited<ReturnType<typeof loadImages>>;
 
-const loadSprite = async (key: SpriteKey): Promise<Sprite> => {
+const loadSprite = async (key: SpriteKey, evening: number): Promise<Sprite> => {
   const { file, rect } = sprites[key];
   const folder = key in shops ? "shops" : "props";
   const image = await loadImage(paths[`/src/assets/game/${folder}/${file}`]);
 
-  return { image, rect };
+  return { image: gradeTexture(image, "shop", evening), rect };
 };
 
-const loadPortalBackdrop = async () => {
-  const [interior, cloud] = await Promise.all([loadSprite("interior"), loadSprite("cloud")]);
+const loadPortalBackdrop = async (evening: number) => {
+  const [interior, cloud] = await Promise.all([
+    loadSprite("interior", evening),
+    loadSprite("cloud", evening),
+  ]);
   return { interior, cloud };
 };
 
 export const loadImages = async () => {
   const locations = new Map<number, LocationArt>();
   const pending = new Map<number, Promise<void>>();
-  let deck: HTMLImageElement | undefined;
+  let deck: Texture | undefined;
 
   const loadLocation = async (index: number) => {
     const { id } = stops[index];
     const [mainKey, extraKey] = art[id];
+    const evening = eveningAt(index);
     const [main, extra, backdrop, timber] = await Promise.all([
-      loadSprite(mainKey),
-      extraKey && loadSprite(extraKey),
-      id === "gate" ? loadPortalBackdrop() : undefined,
+      loadSprite(mainKey, evening),
+      extraKey && loadSprite(extraKey, evening),
+      id === "gate" ? loadPortalBackdrop(evening) : undefined,
       id === "ceremony" && loadImage(deckUrl),
     ]);
 
-    if (timber) deck = timber;
+    if (timber) deck = gradeTexture(timber, "quay", evening);
     locations.set(index, { main, extra, backdrop });
   };
 
@@ -99,11 +105,12 @@ export const loadImages = async () => {
   ]);
 
   return {
-    bank,
-    bankLeft,
-    bankRight,
-    quay,
-    canopy,
+    bank: gradeTexture(bank, "bank", 0),
+    eveningBank: gradeTexture(bank, "bank", 1),
+    bankLeft: gradeTexture(bankLeft, "bank", 0),
+    bankRight: gradeTexture(bankRight, "bank", 1),
+    quay: createTransition(quay, "quay"),
+    canopy: gradeTexture(canopy, "quay", 0),
     petals,
     sparrow,
     locations,

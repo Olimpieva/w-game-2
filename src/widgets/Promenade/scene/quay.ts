@@ -5,7 +5,6 @@ import type { Images } from "./images";
 
 export const createQuay = (ctx: CanvasRenderingContext2D, camera: Camera, images: Images) => {
   const { width, height, stageWidth, ground, railHeight, interval } = camera;
-  const image = images.quay;
   const [railX, railY, railW, railH] = layout.railRect;
   const [x, y, w, h] = layout.pavingRect;
   const tile = Math.round((railHeight * railW) / railH / layout.farScale);
@@ -66,7 +65,8 @@ export const createQuay = (ctx: CanvasRenderingContext2D, camera: Camera, images
     ctx.restore();
   };
 
-  return (position: number) => {
+  return (position: number, evening: number) => {
+    const image = images.quay(evening);
     // Как в разметке набережной, центр нулевой плитки находится под аркой.
     const distance = (position - layout.ceremonyIndex) * interval;
     const offset = distance + tile / 2;

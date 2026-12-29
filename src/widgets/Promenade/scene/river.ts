@@ -2,6 +2,7 @@ import layout from "assets/game/river/layout.json";
 
 import { getBankView, type Camera } from "./camera";
 import type { Images } from "./images";
+import { eveningAt, type Texture } from "./lighting";
 import { createPetals } from "./petals";
 import { createQuay } from "./quay";
 
@@ -9,7 +10,7 @@ import { createQuay } from "./quay";
 const bleed = 2;
 
 // Смешиваем края двух рисунков
-const makeSeam = (left: HTMLImageElement, right: HTMLImageElement, width: number) => {
+const makeSeam = (left: Texture, right: Texture, width: number) => {
   const canvas = document.createElement("canvas");
   canvas.width = width + bleed * 2;
   canvas.height = left.height;
@@ -32,7 +33,7 @@ const makeSeam = (left: HTMLImageElement, right: HTMLImageElement, width: number
 const drawBranches = (
   ctx: CanvasRenderingContext2D,
   { width, height, stageWidth }: Camera,
-  image: HTMLImageElement,
+  image: Texture,
   progress: number,
 ) => {
   const [x, y, w, h] = layout.blossom;
@@ -66,23 +67,36 @@ const drawBranches = (
 
 export const createRiver = (ctx: CanvasRenderingContext2D, camera: Camera, images: Images) => {
   const { width, height } = camera;
-  const { bank, bankLeft, bankRight, canopy, petals } = images;
+  const { bank, eveningBank, bankLeft, bankRight, canopy, petals } = images;
   const drawQuay = createQuay(ctx, camera, images);
   const drawPetals = createPetals(ctx, camera, petals);
   const morning = makeSeam(bankLeft, bank, layout.morningOverlap);
-  const night = makeSeam(bank, bankRight, layout.nightOverlap);
+  const eveningLeft = makeSeam(bankLeft, eveningBank, layout.morningOverlap);
+  const dayRight = makeSeam(bank, bankRight, layout.nightOverlap);
+  const night = makeSeam(eveningBank, bankRight, layout.nightOverlap);
   const nightX = bank.width - layout.nightOverlap;
+
+  // Дальний берег рисуется позади перил, поэтому первым идет полупрозрачный вечер.
+  const drawBank = (day: Texture, dusk: Texture, x: number, evening: number) => {
+    if (evening > 0) {
+      ctx.globalAlpha = evening;
+      ctx.drawImage(dusk, x, 0);
+      ctx.globalAlpha = 1;
+    }
+    if (evening < 1) ctx.drawImage(day, x, 0);
+  };
 
   return (position: number) => {
     const progress = position / (layout.stops.length - 1);
     const distance = position - layout.ceremonyIndex;
+    const evening = eveningAt(position);
     const amber = Math.exp(-((distance / 1.5) ** 2));
     const twilight = Math.min(1, Math.max(0, distance / 4));
     const blue = twilight * twilight * (3 - 2 * twilight);
     const view = getBankView(camera, bank, position);
 
     ctx.clearRect(0, 0, width, height);
-    drawQuay(position);
+    drawQuay(position, evening);
     drawPetals(position);
     drawBranches(ctx, camera, canopy, progress);
 
@@ -98,14 +112,14 @@ export const createRiver = (ctx: CanvasRenderingContext2D, camera: Camera, image
     ctx.scale(scale, scale);
     ctx.translate(-view.x, -view.y);
     if (view.x < layout.morningOverlap) {
-      ctx.drawImage(morning, -bleed, 0);
+      drawBank(morning, eveningLeft, -bleed, evening);
       ctx.drawImage(bankLeft, layout.morningOverlap - bankLeft.width, 0);
     }
     if (view.x + view.width > nightX) {
-      ctx.drawImage(night, nightX - bleed, 0);
+      drawBank(dayRight, night, nightX - bleed, evening);
       ctx.drawImage(bankRight, nightX, 0);
     }
-    ctx.drawImage(bank, 0, 0);
+    drawBank(bank, eveningBank, 0, evening);
     ctx.restore();
 
     return blue;

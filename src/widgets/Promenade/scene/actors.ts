@@ -4,6 +4,7 @@ import { stops, walkEnd, type Direction } from "entities/stage";
 
 import { getStandX, type Camera } from "./camera";
 import type { Images } from "./images";
+import { createTransition, eveningAt } from "./lighting";
 import { gateIndex } from "./portal";
 import { drawShadow } from "./sprites";
 
@@ -24,6 +25,7 @@ export type SceneFrame = {
 
 const wings = ["sparrow-up", "sparrow-level", "sparrow-down", "sparrow-level"] as const;
 const transfer = stops.findIndex(({ id }) => id === "transfer");
+const poses = new WeakMap<HTMLCanvasElement, ReturnType<typeof createTransition>>();
 
 const drawBird = (
   ctx: CanvasRenderingContext2D,
@@ -70,13 +72,18 @@ export const drawActors = (
   if (guest) {
     const actor = atLetter && goodbye ? goodbye : guest[pose];
     const scale = size / actor.height;
+    let poseImage = poses.get(actor.canvas);
+    if (!poseImage) {
+      poseImage = createTransition(actor.canvas, "guest");
+      poses.set(actor.canvas, poseImage);
+    }
 
     drawShadow(ctx, x + size * 0.035, feet - unit * 0.008, size * 0.27, 0.19, 0.45);
     drawShadow(ctx, x, feet - unit * 0.006, size * (walking ? 0.25 : 0.145));
     ctx.save();
     ctx.translate(x, feet);
     ctx.scale(facing * scale, scale);
-    ctx.drawImage(actor.canvas, -actor.canvas.width / 2, -actor.canvas.height);
+    ctx.drawImage(poseImage(eveningAt(position)), -actor.canvas.width / 2, -actor.canvas.height);
     ctx.restore();
   }
 
