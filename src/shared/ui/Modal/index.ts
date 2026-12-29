@@ -1,1 +1,1 @@
-export { Modal } from "./Modal";
+export { Modal, ModalContent, ModalRoot } from "./Modal";
