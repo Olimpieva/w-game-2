@@ -15,7 +15,7 @@ export const stops = [
     center: 0.641,
     height: 0.361,
     maxWidth: 0.735,
-    action: "Сохранить дату",
+    action: "Сохранить информацию",
   },
   {
     id: "gate",

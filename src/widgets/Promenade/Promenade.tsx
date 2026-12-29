@@ -1,13 +1,12 @@
 import cn from "classnames";
-import type { PointerEvent } from "react";
+import { useState, type PointerEvent } from "react";
 
 import type { Wedding } from "config/wedding";
 import type { GuestLook } from "entities/guest";
 import { stops, type StopId } from "entities/stage";
 import { Button, Icon } from "shared/ui";
 
-import { saveDate } from "./calendar";
-import { CalendarDate, Lanterns } from "./components";
+import { CalendarDate, Lanterns, SaveDate } from "./components";
 import { useGameLoop } from "./hooks/useGameLoop";
 import { getHeading } from "./Promenade.utils";
 
@@ -32,8 +31,9 @@ export const Promenade = ({
   onDetails,
   onAction,
 }: Props) => {
+  const [dateOpen, setDateOpen] = useState(false);
   const { canvasRef, controlsRef, titleRef, calendarRef, waypoint, bind, failed, retry, loading } =
-    useGameLoop({ paused, look, submitted });
+    useGameLoop({ paused: paused || dateOpen, look, submitted });
   const stop = stops[waypoint.index];
   const { id } = stop;
   const action = submitted && "submittedAction" in stop ? stop.submittedAction : stop.action;
@@ -46,7 +46,7 @@ export const Promenade = ({
   if (editing) caption = id === "mirror" ? "Изменить персонажа" : "Сменить наряд";
 
   const activate = () => {
-    if (id === "date") saveDate(wedding);
+    if (id === "date") setDateOpen(true);
     else onAction(id);
   };
 
@@ -63,6 +63,7 @@ export const Promenade = ({
     <section className={css.scene} aria-label="Прогулка по набережной">
       <canvas ref={canvasRef} className={css.canvas} aria-hidden />
       <CalendarDate date={wedding.date} ref={calendarRef} />
+      <SaveDate open={dateOpen} wedding={wedding} onClose={() => setDateOpen(false)} />
       <div className={css.header} ref={titleRef}>
         <Button variant="paper" className={css.details} onClick={onDetails}>
           Детали свадьбы

@@ -46,11 +46,16 @@ export const makeEvent = ({ date, couple, venue }: Wedding, now: Date) => {
     .join("\r\n");
 };
 
+export const download = (url: string, filename: string) => {
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  link.click();
+};
+
 export const saveDate = (wedding: Wedding) => {
   const event = new Blob([makeEvent(wedding, new Date())], { type: "text/calendar;charset=utf-8" });
-  const link = document.createElement("a");
-  link.href = URL.createObjectURL(event);
-  link.download = `wedding-${wedding.date.replaceAll("-", "")}.ics`;
-  link.click();
-  window.setTimeout(() => URL.revokeObjectURL(link.href), 5000);
+  const url = URL.createObjectURL(event);
+  download(url, `wedding-${wedding.date.replaceAll("-", "")}.ics`);
+  window.setTimeout(() => URL.revokeObjectURL(url), 5000);
 };

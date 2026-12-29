@@ -20,3 +20,11 @@
   font-display: swap;
   src: url("/src/assets/fonts/YesevaOne-Regular.ttf") format("truetype");
 }
+
+@font-face {
+  font-family: "Actinia";
+  font-weight: 700;
+  font-display: swap;
+  // В Safari SVG-слой оригинала мешает окраске букв. Используем только контуры CFF.
+  src: url("/src/assets/fonts/Actinia-Bold.woff2?rev=2") format("woff2");
+}
