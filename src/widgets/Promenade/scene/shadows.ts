@@ -13,11 +13,6 @@ const feet: Partial<Record<StopId | "coach", Foot[]>> = {
     [0.75, 0.021, 0.15],
     [0.815, 0.012, 0.115],
   ],
-  date: [
-    [0.08, 0.029, 0.125],
-    [0.775, 0.017, 0.145],
-    [0.931, 0.104, 0.09],
-  ],
   silk: [
     [0.22, 0.049, 0.26],
     [0.61, 0.025, 0.39],
@@ -53,6 +48,16 @@ const feet: Partial<Record<StopId | "coach", Foot[]>> = {
     [0.581, 0.014, 0.14],
     [0.86, 0.056, 0.117],
   ],
+};
+
+export const drawContact = (
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  radius: number,
+) => {
+  drawShadow(ctx, x + radius * 0.16, y - radius * 0.05, radius * 1.54, 0.21, 0.36);
+  drawShadow(ctx, x, y, radius, 0.126, 0.7);
 };
 
 export const drawFootprint = (

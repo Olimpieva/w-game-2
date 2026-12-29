@@ -8,6 +8,7 @@ import { walkEnd, walkStart } from "entities/stage";
 import { useArtwork } from "./useArtwork";
 import { useMovement } from "./useMovement";
 import type { SceneFrame } from "../scene";
+import { calendarDuration, calendarIndex } from "../scene/calendar";
 import { ceremonyDuration } from "../scene/ceremony";
 import { fireworksDuration } from "../scene/fireworks";
 import { gateIndex } from "../scene/portal";
@@ -105,11 +106,13 @@ export const useGameLoop = ({ paused, look, submitted }: Options) => {
       const time = Math.min(0.05, elapsed);
       last = now;
       const input = inputRef.current;
+      const hopping = frame.calendarTime !== undefined && frame.calendarTime < calendarDuration;
       const celebrating = frame.ceremonyTime > 0 && frame.ceremonyTime < ceremonyDuration;
       const launching = frame.fireworks !== undefined && frame.fireworks < fireworksDuration;
       if (
         !input &&
         !frame.direction &&
+        !hopping &&
         !celebrating &&
         !launching &&
         (frame.portalReveal === 0 || frame.portalReveal === 1) &&
@@ -152,6 +155,16 @@ export const useGameLoop = ({ paused, look, submitted }: Options) => {
         } else {
           frame.direction = input.direction;
         }
+      }
+
+      // Один прыжок за подход с любой стороны, даже если гость остановился.
+      const distanceToDate = Math.abs(frame.position - calendarIndex);
+      if (distanceToDate > 0.35) {
+        frame.calendarTime = undefined;
+      } else if (distanceToDate <= 0.08 || frame.calendarTime !== undefined) {
+        frame.calendarTime = frame.reducedMotion
+          ? calendarDuration
+          : Math.min(calendarDuration, (frame.calendarTime ?? 0) + time);
       }
 
       // Дымка продолжает расходиться после остановки. Разворот меняет

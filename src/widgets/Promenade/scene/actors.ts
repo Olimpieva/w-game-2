@@ -14,6 +14,7 @@ export type SceneFrame = {
   active: number | null;
   light: number;
   portalReveal: number;
+  calendarTime?: number;
   ceremonyTime: number;
   reducedMotion: boolean;
   guest: GuestFrame[] | null;

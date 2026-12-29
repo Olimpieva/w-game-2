@@ -19,7 +19,7 @@
   justify-items: center;
   line-height: 1;
   white-space: nowrap;
-  transform: translate(-50%, -50%) skewX(-5deg);
+  transform: translate(-50%, -50%) rotate(var(--date-angle, 0rad)) skewX(-5deg);
   color: colors.$ink;
 
   strong {

@@ -1,6 +1,7 @@
 import { stops } from "entities/stage";
 
 import type { SceneFrame } from "./actors";
+import { drawCalendar } from "./calendar";
 import { getStandX, type Camera } from "./camera";
 import { drawCeremony } from "./ceremony";
 import type { Images } from "./images";
@@ -38,14 +39,6 @@ const lightDrinks = (ctx: CanvasRenderingContext2D, x: number, base: number, sca
   reflection.addColorStop(1, "#ff9d2500");
   ctx.fillStyle = reflection;
   ctx.fillRect(-450, -450, 900, 900);
-};
-
-const positionDate = (calendar: HTMLTimeElement, camera: Camera, x: number, scale: number) => {
-  const { base, ratio } = camera;
-  // Центр чистого листа (441, 533) от верхнего левого угла вырезки.
-  calendar.style.setProperty("--date-x", `${(x - 59 * scale) / ratio}px`);
-  calendar.style.setProperty("--date-y", `${(base - 699 * scale) / ratio}px`);
-  calendar.style.fontSize = `${(264 * scale) / ratio}px`;
 };
 
 export const drawStops = (
@@ -89,12 +82,21 @@ export const drawStops = (
     if (center < -reach || center > width + reach) continue;
 
     drawFootprint(ctx, id, center, bottom, mainWidth, main.rect[3] * scale);
-    if (!extra || shelter || level < 1) drawSprite(ctx, main, center, bottom, scale);
-
     if (id === "date") {
-      positionDate(calendar, camera, x, scale);
+      drawCalendar(
+        ctx,
+        camera,
+        main,
+        calendar,
+        x,
+        scale,
+        frame.reducedMotion ? 0 : frame.calendarTime,
+      );
       dateVisible = true;
+      continue;
     }
+
+    if (!extra || shelter || level < 1) drawSprite(ctx, main, center, bottom, scale);
 
     if (level && extra) {
       ctx.save();
