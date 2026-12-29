@@ -1,3 +1,4 @@
+@use "shared/styles/colors";
 @use "shared/styles/layout";
 
 .tiles {
@@ -18,6 +19,49 @@
 .transport {
   width: 28%;
   flex: none;
+}
+
+.preview {
+  padding: 0;
+  list-style: none;
+
+  li {
+    position: relative;
+    padding: layout.$sm;
+    border-radius: 12px;
+    background-color: rgba(colors.$ivory, 0.38);
+    overflow-wrap: anywhere;
+  }
+
+  .selected {
+    background-color: colors.$sage;
+    box-shadow: inset 0 0 0 1px colors.$accent;
+  }
+}
+
+.check {
+  display: grid;
+  place-items: center;
+  flex: none;
+  margin-left: auto;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: colors.$accent;
+  color: colors.$ivory;
+}
+
+.tile {
+  flex-direction: column;
+  justify-content: center;
+  gap: layout.$xs;
+  text-align: center;
+
+  .check {
+    position: absolute;
+    top: layout.$sm;
+    right: layout.$sm;
+  }
 }
 
 @include layout.landscape {
