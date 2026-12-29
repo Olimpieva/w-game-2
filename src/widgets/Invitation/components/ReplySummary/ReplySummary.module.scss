@@ -1,0 +1,26 @@
+@use "shared/styles/colors";
+@use "shared/styles/layout";
+@use "shared/styles/typography";
+
+.summary {
+  overflow-wrap: anywhere;
+
+  strong {
+    font-size: typography.$fontSizeHeading;
+    color: colors.$accent;
+  }
+
+  p {
+    white-space: pre-wrap;
+  }
+}
+
+.guest {
+  padding-inline: layout.$md;
+
+  svg {
+    flex: none;
+    width: 22%;
+    height: 72px;
+  }
+}

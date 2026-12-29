@@ -4,7 +4,6 @@ import mirrorWoman from "assets/game/mirror/mirror-woman.png";
 import props from "assets/game/props/atlas.json";
 import keepsakes from "assets/game/props/keepsakes.png";
 import lanterns from "assets/game/props/lanterns.png";
-import sparrow from "assets/game/props/sparrow.png";
 import menu from "assets/ui/illustrations/atlas.json";
 import celebration from "assets/ui/illustrations/celebration.png";
 import dessert from "assets/ui/illustrations/dessert-transfer.png";
@@ -28,7 +27,6 @@ const sheets: Record<string, string> = {
   "ribbons.webp": ribbons,
   "wardrobe.png": wardrobe,
   "woman.png": woman,
-  "sparrow.png": sparrow,
 };
 
 const frames = {
@@ -36,9 +34,6 @@ const frames = {
   ...mirror.sprites,
   bouquet: props.sprites.bouquet,
   envelope: props.sprites.envelope,
-  sakura: props.sprites.sakura,
-  sparrow: props.sprites["sparrow-letter"],
-  sparrowRest: props.sprites["sparrow-rest"],
   lanternOn: props.sprites["lantern-on"],
   lanternOff: props.sprites["lantern-off"],
 };

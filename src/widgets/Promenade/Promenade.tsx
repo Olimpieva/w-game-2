@@ -34,13 +34,12 @@ export const Promenade = ({
 }: Props) => {
   const { canvasRef, controlsRef, titleRef, calendarRef, waypoint, bind, failed, retry, loading } =
     useGameLoop({ paused, look, submitted });
-  const { id, action } = stops[waypoint.index];
+  const stop = stops[waypoint.index];
+  const { id } = stop;
+  const action = submitted && "submittedAction" in stop ? stop.submittedAction : stop.action;
   const { title, subtitle } = getHeading(id, wedding, look ? name : "");
   const available =
-    waypoint.active !== null &&
-    !!action &&
-    !(submitted && id === "letter") &&
-    (id !== "gate" || !!wedding.venue.mapUrl);
+    waypoint.active !== null && !!action && (id !== "gate" || !!wedding.venue.mapUrl);
   const disabled = loading || failed || !look;
   const editing = (id === "mirror" && !!look) || (id === "silk" && !!look?.color);
   let caption: string = action;

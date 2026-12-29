@@ -1,46 +1,31 @@
 import cn from "classnames";
-import { useState } from "react";
 
-import type { QuestionId, Wedding } from "config/wedding";
-import { Button, Modal } from "shared/ui";
+import { Button, Modal, ModalContent } from "shared/ui";
 
-import { questions } from "../../Invitation.config";
-import type { Answers } from "../../Invitation.types";
+import { useReplyComment } from "./hooks/useReplyComment";
+import type { ScreenProps } from "../../Invitation.types";
+import { ReplyActions } from "../ReplyActions";
 
 import css from "./ReplyComment.module.scss";
 
-type Props = {
-  formId: string;
-  wedding: Wedding;
-  answers?: Answers;
-  comment: string;
-  onChange: (value: string) => void;
-  onSubmit: () => void;
-  onComplete: (question: QuestionId) => void;
-};
-
-export const ReplyComment = ({
-  formId,
-  wedding,
-  answers,
-  comment,
-  onChange,
-  onSubmit,
-  onComplete,
-}: Props) => {
-  const [confirm, setConfirm] = useState(false);
-  const missing = answers ? questions.filter(id => !answers[id].length) : [];
+export const ReplyComment = ({ wedding, invitation }: ScreenProps) => {
+  const { reply } = invitation;
+  const { formId, confirm, missing, onChange, onSubmit, closeConfirm, fillMissing } =
+    useReplyComment(invitation);
 
   return (
-    <>
-      <form
-        id={formId}
-        onSubmit={event => {
-          event.preventDefault();
-          if (missing.length) setConfirm(true);
-          else onSubmit();
-        }}
-      >
+    <ModalContent
+      title="Комментарий"
+      hideTitle
+      actions={
+        <ReplyActions onBack={reply.back}>
+          <Button type="submit" form={formId}>
+            Отправить ответы
+          </Button>
+        </ReplyActions>
+      }
+    >
+      <form id={formId} onSubmit={onSubmit}>
         <label className={cn("stack gap-8", css.comment)}>
           <span>
             Комментарий <span className={css.optional}>(необязательно)</span>
@@ -48,20 +33,20 @@ export const ReplyComment = ({
           <textarea
             rows={5}
             placeholder="Пожелание или сообщение для пары"
-            value={comment}
-            onChange={event => onChange(event.target.value)}
+            value={reply.comment}
+            onChange={onChange}
           />
         </label>
       </form>
 
       <Modal
         open={confirm}
-        onClose={() => setConfirm(false)}
+        onClose={closeConfirm}
         title="Не все ответы заполнены"
         actions={
           <>
-            <Button onClick={onSubmit}>Отправить</Button>
-            <Button variant="paper" onClick={() => onComplete(missing[0])}>
+            <Button onClick={reply.submit}>Отправить</Button>
+            <Button variant="paper" onClick={fillMissing}>
               Заполнить
             </Button>
           </>
@@ -76,6 +61,6 @@ export const ReplyComment = ({
           <p>Отправить остальные ответы?</p>
         </div>
       </Modal>
-    </>
+    </ModalContent>
   );
 };

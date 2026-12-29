@@ -2,109 +2,70 @@ import { useState } from "react";
 
 import type { QuestionId } from "config/wedding";
 
-import type {
-  Answers,
-  AttendanceChoice,
-  Page,
-  ReplyStep,
-  Screen,
-  Visit,
-} from "../Invitation.types";
+import { useInvitationFocus } from "./useInvitationFocus";
+import { useMenuAnswers } from "./useMenuAnswers";
+import { useReply } from "./useReply";
+import type { Page, PickerSource, Route } from "../Invitation.types";
 
 export const useInvitation = () => {
   const [open, setOpen] = useState(false);
-  const [screen, setScreen] = useState<Screen>({ page: "details" });
-  const [step, setStep] = useState<ReplyStep>("visit");
-  const [draftName, setName] = useState("");
-  const [attendance, setAttendance] = useState<AttendanceChoice | null>(null);
-  const [comments, setComments] = useState({ yes: "", no: "" });
-  const [reply, setReply] = useState<Visit | null>(null);
-  const [answers, setAnswers] = useState<Answers>({
-    drinks: [],
-    salad: [],
-    main: [],
-    cake: [],
-    transfer: [],
-  });
-  const [selection, setSelection] = useState<string[]>([]);
+  const [route, setRoute] = useState<Route>({ page: "details" });
+  const menu = useMenuAnswers();
+  const reply = useReply(menu.answers);
 
-  const name = draftName.trim();
-  const comment = attendance ? comments[attendance] : "";
-  const submitted = reply !== null;
+  const submitted = reply.result !== null;
+  const screen = route.page === "attendance" ? reply.step : route.page;
+  const picker = route.page === "picker" ? route : null;
+  const { popupRef, focusQuestion } = useInvitationFocus(open, screen);
 
-  const openScreen = (next: Screen) => {
-    if (submitted && next.page === "attendance") return;
-    setScreen(next);
+  const show = (page: Page) => {
+    if (submitted && page === "attendance") return;
+    if (!submitted && page === "summary") return;
+    setRoute({ page });
     setOpen(true);
   };
 
-  const show = (page: Page) => openScreen({ page });
-
-  const edit = (question: QuestionId, from: "attendance" | "scene") => {
-    setSelection(answers[question]);
-    openScreen({ page: "picker", question, from });
+  const edit = (question: QuestionId, from: PickerSource) => {
+    if (submitted && from === "attendance") return;
+    if (!submitted) menu.begin(question);
+    setRoute({ page: "picker", question, from });
+    setOpen(true);
   };
 
   const close = () => {
-    if (screen.page === "picker" && screen.from === "attendance") {
-      show(screen.from);
+    if (picker?.from === "attendance") {
+      focusQuestion(picker.question);
+      show("attendance");
       return;
     }
     setOpen(false);
   };
 
   const applySelection = () => {
-    if (screen.page !== "picker") return;
-    setAnswers({ ...answers, [screen.question]: selection });
+    if (!picker || submitted) return;
+    menu.apply(picker.question);
     close();
   };
 
-  const next = () => {
-    if (!name || !attendance) return;
-    setStep(step === "visit" && attendance === "yes" ? "answers" : "comment");
-  };
-
-  const back = () => {
-    setStep(step === "comment" && attendance === "yes" ? "answers" : "visit");
-  };
-
-  const setComment = (value: string) => {
-    if (attendance) setComments({ ...comments, [attendance]: value });
-  };
-
-  const submit = () => {
-    if (submitted || step !== "comment" || !name || !attendance) return;
-
-    setReply({
-      name,
-      attendance,
-      comment: comment.trim(),
-      answers: attendance === "yes" ? answers : undefined,
-    });
+  const complete = (question: QuestionId) => {
+    focusQuestion(question);
+    reply.back();
   };
 
   return {
     open,
-    result: reply,
-    submitted,
-    name,
-    draftName,
-    setName,
-    attendance,
-    setAttendance,
-    comment,
-    setComment,
-    step,
-    next,
-    back,
-    submit,
     screen,
+    popupRef,
     show,
-    edit,
     close,
-    answers,
-    selection,
-    setSelection,
+    edit,
+    picker,
+    menu,
     applySelection,
+    complete,
+    reply,
+    submitted,
+    name: reply.name,
+    setName: reply.setName,
   };
 };

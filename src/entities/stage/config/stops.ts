@@ -40,6 +40,7 @@ export const stops = [
     height: 0.457,
     maxWidth: 0.735,
     action: "Выбрать напитки",
+    submittedAction: "Посмотреть напитки",
   },
   { id: "ceremony", progress: 5, center: 0.559, height: 0.465, maxWidth: 0.82, action: "" },
   {
@@ -49,6 +50,7 @@ export const stops = [
     height: 0.434,
     maxWidth: 0.735,
     action: "Выбрать салат",
+    submittedAction: "Посмотреть салаты",
   },
   {
     id: "main-course",
@@ -57,6 +59,7 @@ export const stops = [
     height: 0.43,
     maxWidth: 0.735,
     action: "Выбрать горячее",
+    submittedAction: "Посмотреть горячее",
   },
   {
     id: "cake",
@@ -65,6 +68,7 @@ export const stops = [
     height: 0.435,
     maxWidth: 0.735,
     action: "Выбрать торт",
+    submittedAction: "Посмотреть торты",
   },
   {
     id: "transfer",
@@ -73,6 +77,7 @@ export const stops = [
     height: 0.43,
     maxWidth: 0.846,
     action: "Выбрать трансфер",
+    submittedAction: "Посмотреть трансфер",
   },
   {
     id: "letter",
@@ -81,6 +86,7 @@ export const stops = [
     height: 0.256,
     maxWidth: 0.735,
     action: "Подтвердить присутствие",
+    submittedAction: "",
   },
 ] as const;
 

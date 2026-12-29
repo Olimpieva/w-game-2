@@ -1,16 +1,11 @@
 import cn from "classnames";
 
-import type { Wedding } from "config/wedding";
-import { Illustration } from "shared/ui";
+import sparrows from "assets/ui/illustrations/reply-sparrows.webp";
+import { Button, ModalContent } from "shared/ui";
 
-import type { Visit } from "../../Invitation.types";
+import type { ScreenProps } from "../../Invitation.types";
 
 import css from "./ReplyResult.module.scss";
-
-type Props = {
-  wedding: Wedding;
-  guest: Visit;
-};
 
 const dateFormat = new Intl.DateTimeFormat("ru", {
   day: "numeric",
@@ -18,29 +13,38 @@ const dateFormat = new Intl.DateTimeFormat("ru", {
   timeZone: "UTC",
 });
 
-export const ReplyResult = ({ wedding, guest }: Props) => (
-  <div className={cn("stack gap-12 text-center", css.postcard)}>
-    <div className={css.art} aria-hidden>
-      <Illustration name="sakura" className={css.left} />
-      <Illustration name="sakura" className={css.right} />
-      <Illustration name="sparrow" className={css.messenger} />
-      <Illustration name="sparrowRest" className={css.friend} />
-    </div>
-    <div className="stack gap-8">
-      {guest.attendance === "yes" ? (
-        <>
-          <p>Очень рады, что вы разделите с&nbsp;нами&nbsp;этот&nbsp;день!</p>
-          <p>До встречи {dateFormat.format(new Date(wedding.date))}!</p>
-        </>
-      ) : (
-        <>
-          <p>Нам очень жаль, что вы не сможете прийти.</p>
-          <p>Будем рады увидеться в другой раз!</p>
-        </>
-      )}
-    </div>
-    <p className={cn("stack", css.signature)}>
-      С любовью, <strong>{wedding.couple}</strong>
-    </p>
-  </div>
-);
+export const ReplyResult = ({ wedding, invitation, fromCover }: ScreenProps) => {
+  const guest = invitation.reply.result;
+  if (!guest) return null;
+
+  return (
+    <ModalContent
+      title={`Спасибо, ${guest.name}!`}
+      actions={
+        <Button onClick={invitation.close}>
+          {fromCover ? "На обложку" : "Продолжить прогулку"}
+        </Button>
+      }
+    >
+      <div className={cn("stack gap-12 text-center", css.postcard)}>
+        <img className={css.art} src={sparrows} alt="" />
+        <div className="stack gap-8">
+          {guest.attendance === "yes" ? (
+            <>
+              <p>Мы рады, что вы разделите с&nbsp;нами&nbsp;этот&nbsp;день!</p>
+              <p>До встречи {dateFormat.format(new Date(wedding.date))}!</p>
+            </>
+          ) : (
+            <>
+              <p>Очень жаль, что вы не сможете прийти.</p>
+              <p>Будем рады увидеться в другой раз!</p>
+            </>
+          )}
+        </div>
+        <p className={cn("stack", css.signature)}>
+          С любовью, <strong>{wedding.couple}</strong>
+        </p>
+      </div>
+    </ModalContent>
+  );
+};

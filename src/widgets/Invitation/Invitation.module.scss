@@ -10,29 +10,6 @@
   background-color: colors.$backdrop;
 }
 
-.body {
-  outline: none;
-}
-
-.reply {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-}
-
-@container (height < 480px) {
-  .reply {
-    display: grid;
-    grid-template-columns: 3fr 2fr;
-
-    button {
-      min-height: layout.$touchSize;
-      font-size: typography.$fontSizeBody;
-      padding: layout.$xs;
-    }
-  }
-}
-
 // В альбомной ориентации над клавиатурой оставляем место для ввода.
 @container (height < 264px) and (width >= 520px) {
   .panel:has(input[autocomplete="name"], textarea) {

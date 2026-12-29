@@ -1,0 +1,21 @@
+@use "shared/styles/layout";
+@use "shared/styles/typography";
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+@container (height < 480px) {
+  .actions {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+
+    button {
+      min-height: layout.$touchSize;
+      font-size: typography.$fontSizeBody;
+      padding: layout.$xs;
+    }
+  }
+}
