@@ -33,11 +33,12 @@ const drawBird = (
   rect: number[],
   x: number,
   y: number,
-  h: number,
+  scale: number,
   facing: Direction,
 ) => {
   const [sx, sy, sw, sh] = rect;
-  const w = (sw * h) / sh;
+  const w = sw * scale;
+  const h = sh * scale;
   ctx.save();
   ctx.translate(x, y);
   ctx.scale(facing, 1);
@@ -91,29 +92,32 @@ export const drawActors = (
   }
 
   if (stops[Math.round(position)].id === "ceremony") return;
+
+  // В атласе воробей одного размера, у кадров разный запас под крылья и фонарь.
+  const birdScale = (unit * 0.06) / props["sparrow-level"].rect[3];
   if (atLetter) {
     const boxX = getStandX(camera, position, walkEnd);
+    // В сидячей позе лапки на 35 пикселей правее центра кадра.
     drawBird(
       ctx,
       sparrow,
       props["sparrow-rest"].rect,
-      boxX,
+      boxX - 35 * birdScale,
       base - unit * (stops[walkEnd].height - 0.006),
-      unit * 0.071,
+      birdScale,
       1,
     );
     return;
   }
 
   const wing = walking ? Math.floor(position * 16) % 4 : 1;
-  const key = position === 0 ? "sparrow-letter" : wings[wing];
   drawBird(
     ctx,
     sparrow,
-    props[key].rect,
+    props[wings[wing]].rect,
     x + facing * stageWidth * (0.065 - 0.052 * proximity(gateIndex) - 0.06 * proximity(transfer)),
     feet - size - unit * 0.031,
-    unit * 0.06,
+    birdScale,
     facing,
   );
 };
