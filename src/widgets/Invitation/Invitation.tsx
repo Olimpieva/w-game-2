@@ -21,8 +21,6 @@ type Props = {
   wedding: Wedding;
   invitation: ReturnType<typeof useInvitation>;
   fromCover?: boolean;
-  outfit?: string;
-  onOutfitChange?: () => void;
 };
 
 const withBack = (action: ReactNode, back: () => void) => (
@@ -34,7 +32,7 @@ const withBack = (action: ReactNode, back: () => void) => (
   </div>
 );
 
-export const Invitation = ({ wedding, invitation, fromCover, outfit, onOutfitChange }: Props) => {
+export const Invitation = ({ wedding, invitation, fromCover }: Props) => {
   const {
     open,
     screen,
@@ -148,13 +146,7 @@ export const Invitation = ({ wedding, invitation, fromCover, outfit, onOutfitCha
       } else if (step === "answers") {
         title = "Анкета";
         body = (
-          <AnswerList
-            wedding={wedding}
-            answers={answers}
-            onEdit={id => edit(id, "attendance")}
-            outfit={outfit}
-            onOutfitChange={onOutfitChange}
-          />
+          <AnswerList wedding={wedding} answers={answers} onEdit={id => edit(id, "attendance")} />
         );
         actions = withBack(<Button onClick={invitation.next}>Далее</Button>, invitation.back);
       } else {

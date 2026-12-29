@@ -12,23 +12,10 @@ type Props = {
   wedding: Wedding;
   answers: Answers;
   onEdit: (id: QuestionId) => void;
-  outfit?: string;
-  onOutfitChange?: () => void;
 };
 
-export const AnswerList = ({ wedding, answers, onEdit, outfit, onOutfitChange }: Props) => (
+export const AnswerList = ({ wedding, answers, onEdit }: Props) => (
   <div className="stack gap-8">
-    {outfit && (
-      <button
-        type="button"
-        className={cn("row gap-8", css.outfit)}
-        onClick={onOutfitChange}
-        disabled={!onOutfitChange}
-      >
-        <strong>Наряд</strong> <span>{outfit}</span>
-        {onOutfitChange && <Icon name="pencil" />}
-      </button>
-    )}
     {questions.map(id => {
       const { options, label } = wedding.menu[id];
       const selected = options.filter(option => answers[id].includes(option.id));

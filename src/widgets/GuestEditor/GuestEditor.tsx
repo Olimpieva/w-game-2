@@ -1,5 +1,5 @@
 import { DEFAULT_GUEST, type GuestLook } from "entities/guest";
-import { Button, Modal } from "shared/ui";
+import { Modal } from "shared/ui";
 
 import { Mirror, OutfitPicker } from "./components";
 
@@ -7,12 +7,11 @@ type Props = {
   mode: "mirror" | "silk";
   look: GuestLook | null;
   name: string;
-  fromInvitation?: boolean;
   onSave: (look: GuestLook, name: string) => void;
   onClose: () => void;
 };
 
-export const GuestEditor = ({ mode, look, name, fromInvitation, onSave, onClose }: Props) => {
+export const GuestEditor = ({ mode, look, name, onSave, onClose }: Props) => {
   if (mode === "mirror") {
     return <Mirror look={look} name={name} onSave={onSave} onClose={onClose} />;
   }
@@ -21,18 +20,7 @@ export const GuestEditor = ({ mode, look, name, fromInvitation, onSave, onClose 
   const title = look?.color ? "Сменить наряд" : "Выбрать наряд";
 
   return (
-    <Modal
-      open
-      onClose={onClose}
-      title={title}
-      actions={
-        fromInvitation && (
-          <Button variant="text" onClick={onClose}>
-            Назад
-          </Button>
-        )
-      }
-    >
+    <Modal open onClose={onClose} title={title}>
       <OutfitPicker
         look={guest}
         onChange={color => onSave(guest.color === color ? guest : { ...guest, color }, name)}

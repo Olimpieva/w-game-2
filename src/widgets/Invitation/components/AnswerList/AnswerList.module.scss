@@ -2,8 +2,7 @@
 @use "shared/styles/colors";
 @use "shared/styles/typography";
 
-.answer,
-.outfit {
+.answer {
   background-color: rgba(colors.$ivory, 0.38);
   border: 1px solid colors.$edge;
   border-radius: 12px;
@@ -23,8 +22,7 @@
   flex: none;
 }
 
-.content,
-.outfit > span:first-of-type {
+.content {
   flex: 1;
 }
 
