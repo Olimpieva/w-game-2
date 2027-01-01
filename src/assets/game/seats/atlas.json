@@ -1,0 +1,10 @@
+{
+  "sprites": {
+    "woman-seated-brown": { "file": "ceremony-brown.png", "rect": [663, 4, 440, 878] },
+    "man-seated-brown": { "file": "ceremony-brown.png", "rect": [1222, 4, 440, 878] },
+    "woman-seated-sage": { "file": "ceremony-sage.png", "rect": [663, 4, 440, 878] },
+    "man-seated-sage": { "file": "ceremony-sage.png", "rect": [1222, 4, 440, 878] },
+    "woman-seated-terracotta": { "file": "ceremony-terracotta.png", "rect": [663, 4, 440, 878] },
+    "man-seated-terracotta": { "file": "ceremony-terracotta.png", "rect": [1222, 4, 440, 878] }
+  }
+}

@@ -18,5 +18,11 @@
   "woman-qipao-terracotta-walk-1": { "neck": [190, 120, 36], "height": 106, "cut": 133 },
   "woman-qipao-terracotta-walk-2": { "neck": [190, 120, 36], "height": 106, "cut": 133 },
   "woman-qipao-terracotta-walk-3": { "neck": [189, 121, 36], "height": 106, "cut": 134 },
-  "woman-qipao-terracotta-walk-4": { "neck": [192, 121, 36], "height": 106, "cut": 134 }
+  "woman-qipao-terracotta-walk-4": { "neck": [192, 121, 36], "height": 106, "cut": 134 },
+  "woman-fitting-teal": { "neck": [178, 126, 40], "height": 124, "cut": 145, "trim": [151, 202, 148] },
+  "woman-fitting-sage": { "neck": [179, 126, 36], "height": 124, "cut": 151, "trim": [154, 203, 155] },
+  "woman-fitting-terracotta": { "neck": [180, 126, 40], "height": 124, "cut": 145, "trim": [151, 202, 148] },
+  "woman-seated": { "neck": [215, 172, 60], "height": 158, "cut": 192 },
+  "woman-seated-sage": { "neck": [211, 169, 57], "height": 154, "cut": 196 },
+  "woman-seated-terracotta": { "neck": [215, 170, 57], "height": 155, "cut": 190 }
 }

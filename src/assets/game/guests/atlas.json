@@ -1,5 +1,10 @@
 {
   "sprites": {
+    "woman-casual-idle": { "file": "woman-casual.png", "rect": [29, 20, 396, 708] },
+    "woman-casual-walk-1": { "file": "woman-casual.png", "rect": [428, 20, 396, 708] },
+    "woman-casual-walk-2": { "file": "woman-casual.png", "rect": [833, 20, 396, 708] },
+    "woman-casual-walk-3": { "file": "woman-casual.png", "rect": [1258, 20, 396, 708] },
+    "woman-casual-walk-4": { "file": "woman-casual.png", "rect": [1678, 20, 396, 708] },
     "man-casual-idle": { "file": "man-casual.png", "rect": [74, 6, 282, 732] },
     "man-casual-walk-1": { "file": "man-casual.png", "rect": [368, 6, 450, 732] },
     "man-casual-walk-2": { "file": "man-casual.png", "rect": [847, 6, 318, 732] },
@@ -20,6 +25,11 @@
     "man-suit-walk-2": { "file": "man-suit.png", "rect": [820, 10, 350, 731] },
     "man-suit-walk-3": { "file": "man-suit.png", "rect": [1222, 10, 438, 731] },
     "man-suit-walk-4": { "file": "man-suit.png", "rect": [1697, 10, 364, 731] },
+    "woman-qipao-brown-idle": { "file": "woman-qipao-brown.png", "rect": [30, 20, 382, 712] },
+    "woman-qipao-brown-walk-1": { "file": "woman-qipao-brown.png", "rect": [423, 20, 382, 712] },
+    "woman-qipao-brown-walk-2": { "file": "woman-qipao-brown.png", "rect": [847, 20, 382, 712] },
+    "woman-qipao-brown-walk-3": { "file": "woman-qipao-brown.png", "rect": [1272, 20, 382, 712] },
+    "woman-qipao-brown-walk-4": { "file": "woman-qipao-brown.png", "rect": [1702, 20, 382, 712] },
     "man-suit-brown-idle": { "file": "man-suit-brown.png", "rect": [50, 17, 236, 725] },
     "man-suit-brown-walk-1": { "file": "man-suit-brown.png", "rect": [291, 17, 462, 725] },
     "man-suit-brown-walk-2": { "file": "man-suit-brown.png", "rect": [783, 17, 350, 725] },
@@ -44,6 +54,17 @@
     "man-suit-terracotta-walk-1": { "file": "man-suit-terracotta.png", "rect": [313, 15, 452, 731] },
     "man-suit-terracotta-walk-2": { "file": "man-suit-terracotta.png", "rect": [803, 15, 342, 731] },
     "man-suit-terracotta-walk-3": { "file": "man-suit-terracotta.png", "rect": [1204, 15, 450, 731] },
-    "man-suit-terracotta-walk-4": { "file": "man-suit-terracotta.png", "rect": [1720, 15, 356, 731] }
+    "man-suit-terracotta-walk-4": { "file": "man-suit-terracotta.png", "rect": [1720, 15, 356, 731] },
+    "woman-fitting-teal": { "file": "woman-fitting.png", "rect": [84, 0, 356, 881] },
+    "woman-fitting-brown": { "file": "woman-fitting.png", "rect": [503, 0, 356, 881] },
+    "woman-fitting-sage": { "file": "woman-fitting.png", "rect": [934, 0, 356, 881] },
+    "woman-fitting-terracotta": { "file": "woman-fitting.png", "rect": [1392, 0, 356, 881] },
+    "man-fitting-teal": { "file": "man-fitting.png", "rect": [43, 0, 356, 887] },
+    "man-fitting-brown": { "file": "man-fitting.png", "rect": [487, 0, 356, 887] },
+    "man-fitting-sage": { "file": "man-fitting.png", "rect": [931, 0, 356, 887] },
+    "man-fitting-terracotta": { "file": "man-fitting.png", "rect": [1374, 0, 356, 887] },
+    "chair-empty": { "file": "ceremony.png", "rect": [104, 4, 440, 878] },
+    "woman-seated": { "file": "ceremony.png", "rect": [663, 4, 440, 878] },
+    "man-seated": { "file": "ceremony.png", "rect": [1222, 4, 440, 878] }
   }
 }

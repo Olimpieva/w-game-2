@@ -23,5 +23,13 @@
   "man-suit-terracotta-walk-1": {"neck":[232,91,44],"height":96,"cut":104},
   "man-suit-terracotta-walk-2": {"neck":[176,91,44],"height":96,"cut":104},
   "man-suit-terracotta-walk-3": {"neck":[229,95,43],"height":96,"cut":108},
-  "man-suit-terracotta-walk-4": {"neck":[184,95,43],"height":96,"cut":108}
+  "man-suit-terracotta-walk-4": {"neck":[184,95,43],"height":96,"cut":108},
+  "man-fitting-teal": {"neck":[181,112,49],"height":113,"cut":130},
+  "man-seated": {"neck":[213,149,68],"height":148,"cut":171},
+  "man-fitting-brown": {"neck":[181,112,49],"height":113,"cut":130},
+  "man-seated-brown": {"neck":[213,149,68],"height":148,"cut":166},
+  "man-fitting-sage": {"neck":[181,112,49],"height":113,"cut":130},
+  "man-seated-sage": {"neck":[213,149,68],"height":148,"cut":162},
+  "man-fitting-terracotta": {"neck":[181,112,49],"height":113,"cut":130},
+  "man-seated-terracotta": {"neck":[213,149,68],"height":148,"cut":165}
 }
