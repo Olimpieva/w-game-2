@@ -1,6 +1,8 @@
 {
   "sprites": {
     "mirror": { "file": "mirror.png", "rect": [22, 42, 1000, 1376] },
+    "gate-closed": { "file": "gate-closed.png", "rect": [874, 5, 846, 856] },
+    "gate": { "file": "estate.png", "rect": [72, 6, 1130, 1206] },
     "portal": { "file": "river-portal.webp", "rect": [6, 20, 1008, 1509] },
     "interior": { "file": "restaurant-interior.webp", "rect": [0, 0, 496, 992] },
     "cloud": { "file": "river-cloud.webp", "rect": [0, 0, 384, 256] },
@@ -17,6 +19,7 @@
     "cake-open": { "file": "cake.png", "rect": [958, 26, 697, 849] },
     "bus-stop": { "file": "transfer.png", "rect": [61, 48, 793, 784] },
     "bus": { "file": "coach-owl.png", "rect": [35, 44, 1418, 978] },
+    "signpost": { "file": "directions.png", "rect": [80, 9, 487, 865] },
     "stork-idle": { "file": "stork.webp", "rect": [0, 0, 470, 842] },
     "stork-map": { "file": "stork.webp", "rect": [590, 0, 470, 842] }
   }
