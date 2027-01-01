@@ -5,19 +5,19 @@ export const models = [
 
 export const tones = [
   { id: "light", label: "Светлый" },
-  { id: "tan", label: "С загаром" },
-  { id: "dark", label: "Тёмный" },
+  { id: "tan", label: "Средний" },
+  { id: "dark", label: "Темный" },
 ] as const;
 
 export const hairstyles = {
   woman: [
-    { id: "brunette", label: "Каре", name: "Тёмное каре" },
-    { id: "blonde", label: "Вульфкат", name: "Светлый вульфкат" },
-    { id: "mahogany", label: "Пучок", name: "Вишнёвый пучок со шпилькой" },
+    { id: "brunette", label: "Каре", name: "Темное каре" },
+    { id: "blonde", label: "Распущенные", name: "Светлые распущенные" },
+    { id: "mahogany", label: "Пучок", name: "Вишневый пучок со шпилькой" },
   ],
   man: [
-    { id: "brunette", label: "Короткая", name: "Короткая тёмная" },
-    { id: "blonde", label: "Блонд", name: "Объёмный блонд" },
-    { id: "mahogany", label: "С чёлкой", name: "Каштановая с боковым пробором и чёлкой" },
+    { id: "brunette", label: "Короткая", name: "Короткая темная" },
+    { id: "mahogany", label: "Средняя", name: "Каштановая с боковым пробором и челкой" },
+    { id: "blonde", label: "Длинная", name: "Объемный блонд" },
   ],
 } as const;

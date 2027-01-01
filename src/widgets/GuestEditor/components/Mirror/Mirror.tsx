@@ -68,7 +68,7 @@ export const Mirror = ({ name, look, onSave, onClose }: Props) => {
 
         <RadioGroup aria-label="Пол" className={css.models} value={model} onValueChange={setModel}>
           {models.map(({ id, label }) => (
-            <Choice key={id} type="radio" value={id} tile>
+            <Choice key={id} type="radio" value={id} tile aria-label={label}>
               <Illustration name={`${id}-skin-light`} className={css.profile} />
               {label}
             </Choice>
@@ -84,7 +84,7 @@ export const Mirror = ({ name, look, onSave, onClose }: Props) => {
             onValueChange={setTone}
           >
             {tones.map(({ id, label }) => (
-              <Choice key={id} type="radio" value={id} tile>
+              <Choice key={id} type="radio" value={id} tile aria-label={label}>
                 <Illustration name={`${model}-skin-${id}`} className={css.profile} />
                 {label}
               </Choice>
@@ -93,15 +93,15 @@ export const Mirror = ({ name, look, onSave, onClose }: Props) => {
         </div>
 
         <div className="stack gap-8">
-          <span id={formId + "-hair"}>Причёска</span>
+          <span id={formId + "-hair"}>Прическа</span>
           <RadioGroup
             aria-labelledby={formId + "-hair"}
             className={css.options}
             value={hair[model]}
             onValueChange={id => setHair({ ...hair, [model]: id })}
           >
-            {hairstyles[model].map(({ id, label, name }) => (
-              <Choice key={id} type="radio" value={id} tile aria-label={name}>
+            {hairstyles[model].map(({ id, label }) => (
+              <Choice key={id} type="radio" value={id} tile aria-label={label}>
                 <Illustration name={`${model}-${tone}-${id}`} className={css.profile} />
                 {label}
               </Choice>
